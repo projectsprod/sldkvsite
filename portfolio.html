@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SLDKV.CO — Портфолио AI-видеопродакшна</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #000000;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-hover: rgba(255, 255, 255, 0.34);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    ::selection { background: #ffffff; color: #000000; }
+    html, body {
+      background-color: var(--bg-void);
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero-display {
+      font-size: clamp(2.1rem, 8.5vw, 6.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      font-weight: 900;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+    .studio-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(18, 18, 22, 0.82) 0%, rgba(7, 7, 9, 0.96) 100%);
+      backdrop-filter: blur(16px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .studio-card:hover {
+      border-color: var(--border-hover);
+    }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between">
+
+  <!-- HEADER (Mobile & Desktop Adaptive) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="text-sm sm:text-base font-extrabold tracking-tight hover:opacity-80 transition shrink-0">
+        SLDKV.CO
+      </a>
+
+      <nav class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm font-medium text-zinc-300">
+        <a href="about.html" class="hover:text-white transition py-1" id="nav-about">О нас</a>
+        <a href="portfolio.html" class="text-white font-semibold transition py-1" id="nav-portfolio">Портфолио</a>
+      </nav>
+
+      <button id="btn-lang-toggle" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 hover:border-white text-xs font-semibold tracking-wide transition shrink-0">
+        EN / $
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- HERO -->
+    <section class="pt-24 sm:pt-28 pb-8 sm:pb-10 px-4 sm:px-8 max-w-[1320px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-white/10 pb-8 sm:pb-10">
+        <div>
+          <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-2 sm:mb-3" id="port-kicker">
+            SLDKV.CO • AI VIDEO PRODUCTION
+          </div>
+          <h1 class="hero-display" id="port-title">
+            ПОРТФОЛИО
+          </h1>
+        </div>
+        <p class="max-w-md text-sm sm:text-base text-zinc-400 leading-relaxed" id="port-subtitle">
+          Примеры наших работ: сюжетные AI-ролики, сериальные форматы, промо для мероприятий и вертикальные визуалы SLDKV VISION.
+        </p>
+      </div>
+
+      <!-- CATEGORY FILTER PILLS (Touch-friendly mobile wrap) -->
+      <div class="flex flex-wrap items-center gap-2 mt-6 sm:mt-8" id="filter-bar">
+        <button type="button" data-cat="all" class="cat-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black transition">
+          Все работы (6)
+        </button>
+        <button type="button" data-cat="main" class="cat-btn px-4 py-2.5 rounded-full text-xs font-semibold border border-white/15 text-zinc-300 hover:border-white transition">
+          Горизонтальные AI-ролики (16:9)
+        </button>
+        <button type="button" data-cat="vision" class="cat-btn px-4 py-2.5 rounded-full text-xs font-semibold border border-white/15 text-zinc-300 hover:border-white transition">
+          SLDKV VISION (Shorts 9:16)
+        </button>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO VIDEO GRID -->
+    <section class="py-4 sm:py-6 px-4 sm:px-8 max-w-[1320px] mx-auto">
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="py-12 sm:py-16 px-4 sm:px-8 max-w-[1320px] mx-auto mt-8 border-t border-white/10">
+      <div class="studio-card p-6 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight" id="cta-bottom-title">
+            Хотите обсудить похожий AI-ролик?
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-400 mt-2" id="cta-bottom-sub">
+            Посмотрите тарифы и калькулятор на главной странице или напишите напрямую в Telegram.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row w-full md:w-auto gap-3 shrink-0">
+          <a href="index.html#pricing" id="cta-calc-btn" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
+            Смотреть тарифы →
+          </a>
+          <a href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-white font-semibold text-sm transition">
+            Telegram @sldkvprod
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-8 sm:py-10 px-4 sm:px-8 max-w-[1320px] mx-auto w-full text-xs text-zinc-500 flex flex-col sm:flex-row justify-between gap-3">
+    <div class="font-bold text-white">SLDKV.CO — Mikhail Sladkov</div>
+    <div>AI Video Production Studio</div>
+  </footer>
+
+  <script>
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 'work-1',
+        category: 'main',
+        tagRu: 'Горизонтальный ролик • 16:9',
+        tagEn: 'Horizontal AI Film • 16:9',
+        titleRu: 'ПЕРВОЕ ЯВЛЕНИЕ SLDKVCO',
+        titleEn: 'FIRST APPARITION OF SLDKVCO',
+        descRu: 'Авторский концептуальный AI-ролик студии SLDKV.CO: режиссура, генерация сцен, монтаж и саунд-дизайн.',
+        descEn: 'Conceptual AI video showcasing the visual direction, editing, and sound design of SLDKV.CO.',
+        youtubeUrl: 'https://youtu.be/e2KVLUryZXU',
+        videoId: 'e2KVLUryZXU'
+      },
+      {
+        id: 'work-2',
+        category: 'main',
+        tagRu: 'История и Ивент • 16:9',
+        tagEn: 'Heritage & Event • 16:9',
+        titleRu: 'Исторический ролик про ЮС БАЙКАЛ',
+        titleEn: 'YOUTH BAIKAL — Historical AI Video',
+        descRu: 'Историческая AI-стилизация и атмосферный видеоролик, созданный специально для мероприятия Youth Baikal.',
+        descEn: 'Historical AI visual reconstruction and promotional video created for the Youth Baikal conference.',
+        youtubeUrl: 'https://youtu.be/pra3ClIpZds',
+        videoId: 'pra3ClIpZds'
+      },
+      {
+        id: 'work-3',
+        category: 'main',
+        tagRu: 'AI-Рилс-Сериал',
+        tagEn: 'Episodic AI Series',
+        titleRu: 'Сериал про KAI и PINKY — AI-рилс-сериал',
+        titleEn: 'KAI & PINKY — AI Reel Series',
+        descRu: 'Сюжетный AI-сериал с постоянными персонажами, выдержанным визуальным стилем и динамичной подачей.',
+        descEn: 'Narrative AI video series with recurring characters, cohesive visual styling, and dynamic editing.',
+        youtubeUrl: 'https://youtu.be/QS-bj-nfksw?si=2yCDwbf-owHARYoH',
+        videoId: 'QS-bj-nfksw'
+      },
+      {
+        id: 'work-4',
+        category: 'vision',
+        tagRu: 'SLDKV VISION • Shorts 9:16',
+        tagEn: 'SLDKV VISION • Shorts 9:16',
+        titleRu: 'SLDKV VISION 1',
+        titleEn: 'SLDKV VISION 1',
+        descRu: 'Вертикальный AI-ролик и визуальный концепт направления SLDKV VISION для соцсетей.',
+        descEn: 'Vertical AI video and visual concept from the SLDKV VISION series for social media.',
+        youtubeUrl: 'https://youtube.com/shorts/_DtVfLdzZss',
+        videoId: '_DtVfLdzZss'
+      },
+      {
+        id: 'work-5',
+        category: 'vision',
+        tagRu: 'SLDKV VISION • Shorts 9:16',
+        tagEn: 'SLDKV VISION • Shorts 9:16',
+        titleRu: 'SLDKV VISION 2',
+        titleEn: 'SLDKV VISION 2',
+        descRu: 'Динамичный вертикальный AI-рилс с акцентом на атмосферу, свет и ритмичный монтаж.',
+        descEn: 'Dynamic vertical AI reel focused on atmosphere, lighting, and rhythmic pacing.',
+        youtubeUrl: 'https://youtube.com/shorts/xkAvfmRXriE',
+        videoId: 'xkAvfmRXriE'
+      },
+      {
+        id: 'work-6',
+        category: 'vision',
+        tagRu: 'SLDKV VISION • Shorts 9:16',
+        tagEn: 'SLDKV VISION • Shorts 9:16',
+        titleRu: 'SLDKV VISION 3',
+        titleEn: 'SLDKV VISION 3',
+        descRu: 'Концептуальный вертикальный AI-ролик из серии SLDKV VISION для брендов и креативных релизов.',
+        descEn: 'Conceptual vertical AI video from the SLDKV VISION collection for brands and releases.',
+        youtubeUrl: 'https://youtube.com/shorts/hlZjtPHQKuI',
+        videoId: 'hlZjtPHQKuI'
+      }
+    ];
+
+    let currentLang = 'ru';
+    let currentCat = 'all';
+
+    function renderPortfolio() {
+      document.documentElement.lang = currentLang;
+      document.getElementById('nav-about').textContent = currentLang === 'ru' ? 'О нас' : 'About Us';
+      document.getElementById('nav-portfolio').textContent = currentLang === 'ru' ? 'Портфолио' : 'Portfolio';
+      document.getElementById('btn-lang-toggle').textContent = currentLang === 'ru' ? 'EN / $' : 'RU / ₽';
+      document.getElementById('port-title').textContent = currentLang === 'ru' ? 'ПОРТФОЛИО' : 'PORTFOLIO';
+      document.getElementById('port-subtitle').textContent = currentLang === 'ru'
+        ? 'Примеры наших работ: сюжетные AI-ролики, сериальные форматы, промо для мероприятий и вертикальные визуалы SLDKV VISION.'
+        : 'Selected works: narrative AI videos, episodic reel series, event promos, and vertical SLDKV VISION shorts.';
+      document.getElementById('cta-bottom-title').textContent = currentLang === 'ru'
+        ? 'Хотите обсудить похожий AI-ролик?'
+        : 'Want to commission a similar AI video?';
+      document.getElementById('cta-bottom-sub').textContent = currentLang === 'ru'
+        ? 'Посмотрите тарифы и калькулятор на главной странице или напишите напрямую в Telegram.'
+        : 'Check our flat-fee packages on the main page or message us directly on Telegram.';
+      document.getElementById('cta-calc-btn').textContent = currentLang === 'ru'
+        ? 'Смотреть тарифы →'
+        : 'View Pricing →';
+
+      const catLabels = {
+        all: currentLang === 'ru' ? 'Все работы (6)' : 'All Works (6)',
+        main: currentLang === 'ru' ? 'Горизонтальные AI-ролики (16:9)' : 'Horizontal AI Videos (16:9)',
+        vision: currentLang === 'ru' ? 'SLDKV VISION (Shorts 9:16)' : 'SLDKV VISION (Shorts 9:16)'
+      };
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const c = btn.getAttribute('data-cat');
+        btn.textContent = catLabels[c];
+        btn.className = c === currentCat
+          ? 'cat-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black transition'
+          : 'cat-btn px-4 py-2.5 rounded-full text-xs font-semibold border border-white/15 text-zinc-300 hover:border-white transition';
+      });
+
+      const filtered = PORTFOLIO_ITEMS.filter(item => currentCat === 'all' || item.category === currentCat);
+      const grid = document.getElementById('portfolio-grid');
+
+      grid.innerHTML = filtered.map(item => {
+        const tag = currentLang === 'ru' ? item.tagRu : item.tagEn;
+        const title = currentLang === 'ru' ? item.titleRu : item.titleEn;
+        const desc = currentLang === 'ru' ? item.descRu : item.descEn;
+
+        return `
+          <article class="studio-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-950 border border-white/10">
+                <iframe class="w-full h-full" loading="lazy" src="https://www.youtube.com/embed/${item.videoId}" title="${title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-4 sm:mt-5">
+                <span class="text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-zinc-200">${tag}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold mt-3 tracking-tight">${title}</h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${desc}</p>
+            </div>
+            <div class="mt-5 sm:mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+              <a href="${item.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:underline py-1">
+                ${currentLang === 'ru' ? 'Открыть на YouTube ↗' : 'Watch on YouTube ↗'}
+              </a>
+              <a href="index.html#brief" class="text-zinc-400 hover:text-white py-1">
+                ${currentLang === 'ru' ? 'Рассчитать ролик →' : 'Estimate Similar →'}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPortfolio();
+
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        currentLang = currentLang === 'ru' ? 'en' : 'ru';
+        renderPortfolio();
+      });
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.getAttribute('data-cat');
+          renderPortfolio();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SLDKV.CO — О нас (Создание AI-роликов)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #000000;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-hover: rgba(255, 255, 255, 0.34);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    ::selection { background: #ffffff; color: #000000; }
+    html, body {
+      background-color: var(--bg-void);
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero-display {
+      font-size: clamp(2.1rem, 7.5vw, 5.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      font-weight: 900;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+    .studio-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(18, 18, 22, 0.82) 0%, rgba(7, 7, 9, 0.96) 100%);
+      backdrop-filter: blur(16px);
+      transition: border-color 0.25s ease;
+    }
+    .studio-card:hover {
+      border-color: var(--border-hover);
+    }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between">
+
+  <!-- HEADER (Mobile & Desktop Adaptive) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="text-sm sm:text-base font-extrabold tracking-tight hover:opacity-80 transition shrink-0">
+        SLDKV.CO
+      </a>
+
+      <nav class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm font-medium text-zinc-300">
+        <a href="about.html" class="text-white font-semibold transition py-1" id="nav-about">О нас</a>
+        <a href="portfolio.html" class="hover:text-white transition py-1" id="nav-portfolio">Портфолио</a>
+      </nav>
+
+      <button id="btn-lang-toggle" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 hover:border-white text-xs font-semibold tracking-wide transition shrink-0">
+        EN / $
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- HERO: HONEST & CONCRETE STATEMENT -->
+    <section class="pt-24 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-8 max-w-[1320px] mx-auto">
+      <div class="border-b border-white/10 pb-10 sm:pb-12">
+        <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-2 sm:mb-3" id="about-kicker">
+          О СТУДИИ • SLDKV.CO
+        </div>
+        <h1 class="hero-display max-w-4xl" id="about-title">
+          МЫ СОЗДАЁМ AI-РОЛИКИ
+        </h1>
+        <p class="mt-5 sm:mt-6 max-w-3xl text-sm sm:text-xl text-zinc-200 leading-relaxed font-normal" id="about-lead">
+          SLDKV.CO — независимая студия AI-видеопродакшна. Мы придумываем, генерируем и монтируем AI-видеоролики под ключ для бизнеса, мероприятий, соцсетей и творческих проектов, когда клиенту нужен выразительный визуал без затрат на классические съёмки.
+        </p>
+      </div>
+    </section>
+
+    <!-- WHAT EXACTLY WE DO -->
+    <section class="py-6 sm:py-8 px-4 sm:px-8 max-w-[1320px] mx-auto">
+      <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight mb-6 sm:mb-8" id="what-heading">
+        Чем конкретно мы занимаемся
+      </h2>
+      <div id="about-pillars" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- HOW WE WORK -->
+    <section class="py-12 sm:py-16 px-4 sm:px-8 max-w-[1320px] mx-auto border-t border-white/10 mt-8 sm:mt-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+        <div class="lg:col-span-5">
+          <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight" id="why-heading">
+            Как устроена работа над роликом
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed" id="why-desc">
+            Мы не отдаём сырые нейросетевые кадры. Каждое видео проходит полноценный режиссёрский цикл: от идеи и раскадровки до чистового монтажа, цвета и звука.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5" id="about-advantages"></div>
+      </div>
+    </section>
+
+    <!-- FOUNDER & CTA BLOCK -->
+    <section class="py-10 sm:py-14 px-4 sm:px-8 max-w-[1320px] mx-auto border-t border-white/10">
+      <div class="rounded-[24px] bg-white text-black p-6 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8">
+        <div class="max-w-xl">
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-500" id="founder-tag">
+            ОСНОВАТЕЛЬ И РЕЖИССЁР • МИХАИЛ СЛАДКОВ
+          </div>
+          <h3 class="text-xl sm:text-3xl font-black tracking-tight mt-2" id="founder-title">
+            Прямая работа с автором без посредников
+          </h3>
+          <p class="text-xs sm:text-base text-zinc-700 mt-2.5 sm:mt-3 leading-relaxed" id="founder-desc">
+            Все проекты от сценария и подбора визуального стиля до финального монтажа и саунд-дизайна я веду лично. Мы заранее оговариваем реальные возможности AI-генерации под вашу задачу и фиксируем чек на берегу.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row w-full md:w-auto gap-3 shrink-0">
+          <a href="portfolio.html" id="about-btn-port" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full bg-black text-white font-semibold text-sm hover:bg-zinc-800 transition">
+            Смотреть портфолио →
+          </a>
+          <a href="index.html#pricing" id="about-btn-price" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full border-2 border-black text-black font-semibold text-sm hover:bg-zinc-100 transition">
+            Тарифы и расчёт
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-8 sm:py-10 px-4 sm:px-8 max-w-[1320px] mx-auto w-full text-xs text-zinc-500 flex flex-col sm:flex-row justify-between gap-3">
+    <div class="font-bold text-white">SLDKV.CO — Mikhail Sladkov</div>
+    <div>AI Video Production Studio</div>
+  </footer>
+
+  <script>
+    let currentLang = 'ru';
+
+    const pillarsData = [
+      {
+        num: '01',
+        titleRu: 'Промо и презентационные AI-ролики',
+        titleEn: 'Promotional & Presentation AI Videos',
+        descRu: 'Создаём концептуальные видеоролики для бизнеса, форумов, застройщиков и локальных брендов, когда нужно ярко презентовать идею, событие или продукт.'
+      },
+      {
+        num: '02',
+        titleRu: 'Вертикальные AI-рилсы и мини-сериалы',
+        titleEn: 'Vertical AI Reels & Mini-Series',
+        descRu: 'Делаем вертикальные ролики (Reels, Shorts) и сюжетные AI-сериалы с постоянными героями и узнаваемой атмосферой для продвижения в соцсетях.'
+      },
+      {
+        num: '03',
+        titleRu: 'Графика TouchDesigner, монтаж и звук',
+        titleEn: 'TouchDesigner Visuals, Editing & Sound',
+        descRu: 'Собираем генеративные фоны и визуалы в TouchDesigner, делаем динамичный монтаж в Premiere Pro, цветокоррекцию в DaVinci Resolve и пишем атмосферный звук.'
+      }
+    ];
+
+    const pillarsDescEn = [
+      'We create conceptual AI videos for businesses, events, developers, and brands looking to present an idea, event, or product vividly.',
+      'We produce vertical videos (Reels, Shorts) and episodic narrative AI series with recurring characters and distinct atmosphere.',
+      'We design generative visuals in TouchDesigner, edit in Premiere Pro, color grade in DaVinci Resolve, and craft original atmospheric audio.'
+    ];
+
+    const advantagesData = [
+      {
+        titleRu: 'Режиссёрская раскадровка',
+        titleEn: 'Storyboard-First Approach',
+        descRu: 'Сначала утверждаем концепцию и ключевые статичные кадры по стилю, и только после этого переходим к анимации и монтажу.',
+        descEn: 'We align on the concept and key static style frames first before animating and assembling the final cut.'
+      },
+      {
+        titleRu: 'Честные сроки (от 3 дней)',
+        titleEn: 'Realistic Turnaround (From 3 Days)',
+        descRu: 'Один пилотный AI-ролик собирается за 3–5 дней, а серия роликов или абонемент ведутся по понятному графику без срывов.',
+        descEn: 'A single pilot AI video takes 3–5 days, while multi-video packs and retainers follow a clear, reliable schedule.'
+      },
+      {
+        titleRu: 'Чистый монтаж и саунд-дизайн',
+        titleEn: 'Polished Editing & Sound Design',
+        descRu: 'Дорабатываем каждый ролик вручную: вычищаем склейки, добавляем титры, звуковые акценты и музыкальное сопровождение.',
+        descEn: 'Every video is hand-finished with clean cuts, typography, sound effects, and fitting musical scoring.'
+      },
+      {
+        titleRu: 'Фиксированная цена на старте',
+        titleEn: 'Fixed Upfront Pricing',
+        descRu: 'Никаких скрытых доплат за часы: стоимость и объём правок (2 итерации по таймкодам) фиксируются до начала работы.',
+        descEn: 'No surprise hourly fees: total cost and revision rounds (2 structured passes) are locked in before we start.'
+      }
+    ];
+
+    function renderAbout() {
+      document.documentElement.lang = currentLang;
+      document.getElementById('nav-about').textContent = currentLang === 'ru' ? 'О нас' : 'About Us';
+      document.getElementById('nav-portfolio').textContent = currentLang === 'ru' ? 'Портфолио' : 'Portfolio';
+      document.getElementById('btn-lang-toggle').textContent = currentLang === 'ru' ? 'EN / $' : 'RU / ₽';
+
+      document.getElementById('about-kicker').textContent = currentLang === 'ru' ? 'О СТУДИИ • SLDKV.CO' : 'ABOUT THE STUDIO • SLDKV.CO';
+      document.getElementById('about-title').textContent = currentLang === 'ru' ? 'МЫ СОЗДАЁМ AI-РОЛИКИ' : 'WE CREATE AI VIDEOS';
+      document.getElementById('about-lead').textContent = currentLang === 'ru'
+        ? 'SLDKV.CO — независимая студия AI-видеопродакшна. Мы придумываем, генерируем и монтируем AI-видеоролики под ключ для бизнеса, мероприятий, соцсетей и творческих проектов, когда клиенту нужен выразительный визуал без затрат на классические съёмки.'
+        : 'SLDKV.CO is an independent AI video production studio. We concept, generate, and edit turnkey AI videos for businesses, events, social media, and creative projects needing distinctive visuals without traditional film crew overhead.';
+
+      document.getElementById('what-heading').textContent = currentLang === 'ru' ? 'Чем конкретно мы занимаемся' : 'What Exactly We Do';
+      document.getElementById('why-heading').textContent = currentLang === 'ru' ? 'Как устроена работа над роликом' : 'How Our Production Process Works';
+      document.getElementById('why-desc').textContent = currentLang === 'ru'
+        ? 'Мы не отдаём сырые нейросетевые кадры. Каждое видео проходит полноценный режиссёрский цикл: от идеи и раскадровки до чистового монтажа, цвета и звука.'
+        : 'We never deliver raw AI generations. Every video goes through a complete director workflow: from concept and key frames to final editing, color grading, and sound.';
+
+      document.getElementById('founder-tag').textContent = currentLang === 'ru'
+        ? 'ОСНОВАТЕЛЬ И РЕЖИССЁР • МИХАИЛ СЛАДКОВ'
+        : 'FOUNDER & DIRECTOR • MIKHAIL SLADKOV';
+      document.getElementById('founder-title').textContent = currentLang === 'ru'
+        ? 'Прямая работа с автором без посредников'
+        : 'Direct Collaboration With the Director';
+      document.getElementById('founder-desc').textContent = currentLang === 'ru'
+        ? 'Все проекты от сценария и подбора визуального стиля до финального монтажа и саунд-дизайна я веду лично. Мы заранее оговариваем реальные возможности AI-генерации под вашу задачу и фиксируем чек на берегу.'
+        : 'Every project from concept and visual styling to final editing and sound design is handled personally by me. We align honestly on what AI synthesis can achieve for your brief and lock in a flat price upfront.';
+      document.getElementById('about-btn-port').textContent = currentLang === 'ru' ? 'Смотреть портфолио →' : 'View Portfolio →';
+      document.getElementById('about-btn-price').textContent = currentLang === 'ru' ? 'Тарифы и расчёт' : 'Pricing & Estimator';
+
+      document.getElementById('about-pillars').innerHTML = pillarsData.map((p, i) => `
+        <div class="studio-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-zinc-500">${p.num}</div>
+            <h3 class="text-lg sm:text-xl font-bold mt-2.5 tracking-tight">${currentLang === 'ru' ? p.titleRu : p.titleEn}</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2.5 leading-relaxed">${currentLang === 'ru' ? p.descRu : pillarsDescEn[i]}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('about-advantages').innerHTML = advantagesData.map(a => `
+        <div class="studio-card p-5 sm:p-6">
+          <h3 class="text-sm sm:text-base font-bold text-white">${currentLang === 'ru' ? a.titleRu : a.titleEn}</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${currentLang === 'ru' ? a.descRu : a.descEn}</p>
+        </div>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAbout();
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        currentLang = currentLang === 'ru' ? 'en' : 'ru';
+        renderAbout();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SLDKV.CO — Студия AI-видеопродакшна и создания AI-роликов</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #000000;
+      --bg-surface: #0a0a0c;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-hover: rgba(255, 255, 255, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Apple Music Hall monumental typography — fluidly scales from 320px mobile to 4K desktop */
+    .hero-display {
+      font-size: clamp(2.85rem, 12.5vw, 10.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.055em;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-shadow: 0 18px 50px rgba(0, 0, 0, 0.78);
+      word-break: break-word;
+    }
+
+    .section-heading {
+      font-size: clamp(1.75rem, 4.5vw, 3.35rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+
+    .studio-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(18, 18, 22, 0.78) 0%, rgba(7, 7, 9, 0.96) 100%);
+      backdrop-filter: blur(16px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .studio-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      border: 3px solid #000000;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
+    }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between">
+
+  <!-- ULTRA-CLEAN APPLE MUSIC HALL HEADER (Adaptive for Mobile & Desktop) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2">
+      <button type="button" id="brand-logo-btn" class="text-sm sm:text-base font-extrabold tracking-tight hover:opacity-80 transition shrink-0">
+        SLDKV.CO
+      </button>
+
+      <nav class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm font-medium text-zinc-300">
+        <button type="button" id="nav-about-btn" class="hover:text-white transition py-1">О нас</button>
+        <button type="button" id="nav-portfolio-btn" class="hover:text-white transition py-1">Портфолио</button>
+      </nav>
+
+      <button id="btn-lang-toggle" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 hover:border-white text-xs font-semibold tracking-wide transition shrink-0">
+        EN / $
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: MAIN LANDING PAGE (index.html)                                -->
+  <!-- ===================================================================== -->
+  <main id="view-home" class="flex-grow">
+
+    <!-- 1. MONUMENTAL HERO -->
+    <section id="hero" class="relative pt-20 px-3 sm:px-8 max-w-[1380px] mx-auto">
+      <div class="relative rounded-[24px] sm:rounded-[28px] border border-white/20 overflow-hidden min-h-[76vh] sm:min-h-[82vh] flex flex-col justify-between bg-zinc-950">
+        
+        <video id="hero-bg-video" class="absolute inset-0 w-full h-full object-cover opacity-90 brightness-110 contrast-105 hidden" autoplay loop muted playsinline>
+          <source id="hero-video-src" type="video/mp4">
+        </video>
+
+        <canvas id="td-hero-canvas" class="absolute inset-0 w-full h-full object-cover opacity-95 transition-opacity duration-500"></canvas>
+
+        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80 pointer-events-none"></div>
+
+        <!-- Top Bar inside Hero (Stacks cleanly on narrow mobile phones) -->
+        <div class="relative z-10 p-4 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span class="text-[11px] sm:text-xs font-medium text-zinc-200 tracking-wide drop-shadow text-center sm:text-left" id="hero-tag">
+            Студия AI-продакшна • Создание AI-роликов
+          </span>
+
+          <div class="flex items-center gap-1 bg-black/60 border border-white/20 rounded-full p-1 backdrop-blur-md">
+            <button type="button" data-reel="orbital" class="reel-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-medium bg-white text-black transition">
+              Generative
+            </button>
+            <button type="button" data-reel="seq1" class="reel-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-medium text-zinc-200 hover:text-white transition">
+              Reel I
+            </button>
+            <button type="button" data-reel="seq2" class="reel-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-medium text-zinc-200 hover:text-white transition">
+              Reel II
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Monumental Title -->
+        <div class="relative z-10 my-auto px-4 sm:px-12 py-10 sm:py-14 text-center flex flex-col items-center">
+          <h1 class="hero-display select-none">
+            SLDKV.CO
+          </h1>
+          <p class="mt-4 sm:mt-5 max-w-xl text-sm sm:text-lg text-zinc-100 font-normal leading-relaxed drop-shadow-md" id="hero-subtitle">
+            Мы занимаемся AI-продакшном и создаём коммерческие, сюжетные и имиджевые AI-ролики под ключ для бизнеса, мероприятий и соцсетей.
+          </p>
+          <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none">
+            <a href="#pricing" id="hero-btn-primary" class="px-7 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition shadow-xl text-center">
+              Смотреть тарифы
+            </a>
+            <a href="#brief" id="hero-btn-secondary" class="px-6 py-3.5 rounded-full border border-white/30 bg-black/50 hover:bg-white/15 text-white font-medium text-sm backdrop-blur-md transition text-center">
+              Рассчитать проект →
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Contrast Bar -->
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 border-t border-white/15 bg-black/70 backdrop-blur-md">
+          <div class="lg:col-span-7 p-5 sm:p-8 flex items-center">
+            <p class="text-xs sm:text-base text-zinc-100 font-medium leading-relaxed" id="hero-bottom-left">
+              Выразительные AI-ролики с авторским монтажом и звуком без затрат на съёмочную группу.
+            </p>
+          </div>
+          <div class="lg:col-span-5 bg-white text-black p-5 sm:p-8 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs sm:text-base font-extrabold tracking-tight" id="hero-white-title">
+                Фиксированный чек и понятные сроки
+              </div>
+              <p class="text-[11px] sm:text-xs text-zinc-600 mt-0.5" id="hero-white-sub">
+                Пилотный AI-ролик за 3–5 дней • Общение в чате без лишних созвонов
+              </p>
+            </div>
+            <button type="button" id="hero-white-port-btn" class="px-3.5 sm:px-4 py-2 rounded-full border border-black/25 text-xs font-bold hover:bg-black hover:text-white transition shrink-0">
+              Портфолио →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. DIRECTIONS -->
+    <section id="directions" class="py-16 sm:py-28 px-4 sm:px-8 max-w-[1320px] mx-auto">
+      <div class="max-w-2xl mb-10 sm:mb-14">
+        <h2 class="section-heading" id="dir-heading">
+          Что мы создаём
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-3 leading-relaxed" id="dir-subheading">
+          Производство AI-видеороликов под ключ: от согласования ключевых кадров и генерации сцен до чистового монтажа, графики TouchDesigner и саунд-дизайна.
+        </p>
+      </div>
+
+      <div id="directions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- 3. PRICING & RETAINERS -->
+    <section id="pricing" class="py-16 sm:py-28 px-4 sm:px-8 max-w-[1320px] mx-auto border-t border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-14">
+        <div class="max-w-xl">
+          <h2 class="section-heading" id="price-heading">
+            Тарифы и абонементы
+          </h2>
+          <p class="text-zinc-400 text-sm sm:text-base mt-3 leading-relaxed" id="price-subheading">
+            Твёрдые цены за готовые AI-ролики. Выбери разовый пилотный проект, ежемесячный абонемент или пакет из серии роликов.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center p-1 rounded-full border border-white/15 bg-zinc-950 self-start">
+          <button type="button" id="price-cur-ru" class="px-4 sm:px-5 py-2 rounded-full text-xs font-semibold bg-white text-black transition">
+            В рублях (₽)
+          </button>
+          <button type="button" id="price-cur-en" class="px-4 sm:px-5 py-2 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">
+            USD ($)
+          </button>
+        </div>
+      </div>
+
+      <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- 4. STUDIO STANDARDS -->
+    <section id="standards" class="py-16 sm:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto border-t border-white/10">
+      <div class="max-w-xl mb-10 sm:mb-12">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight" id="std-heading">
+          Как мы работаем
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2" id="std-subheading">
+          Понятный процесс без скрытых доплат и затянутых согласований.
+        </p>
+      </div>
+
+      <div id="standards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- 5. FINAL CONVERSION: PROJECT CONFIGURATOR & DIRECT TELEGRAM SEND (@sldkvprod) -->
+    <section id="brief" class="py-16 sm:py-28 px-4 sm:px-8 max-w-[1320px] mx-auto border-t border-white/10">
+      <div class="studio-card p-5 sm:p-12 border border-white/20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+          
+          <!-- Left: Controls -->
+          <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+            <div>
+              <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight" id="calc-title">
+                Рассчитать стоимость проекта
+              </h2>
+              <p class="text-xs sm:text-base text-zinc-400 mt-2" id="calc-subtitle">
+                Отметь нужный формат и количество роликов — калькулятор сразу покажет ориентировочную сумму и соберёт короткую заявку для отправки в Telegram.
+              </p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3" id="calc-lbl-service">
+                1. Формат работы
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="calc-service-options"></div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-2.5">
+                <label for="calc-scale-slider" class="text-xs font-semibold uppercase tracking-wider text-zinc-400" id="calc-lbl-scale">
+                  2. Количество роликов / проектов
+                </label>
+                <span id="calc-scale-readout" class="text-xs font-bold bg-white text-black px-3 py-1 rounded-full">
+                  1
+                </span>
+              </div>
+              <input type="range" id="calc-scale-slider" min="1" max="6" value="1" />
+              <div class="flex justify-between text-xs text-zinc-500 mt-2">
+                <span id="calc-scale-min">1 задача</span>
+                <span id="calc-scale-mid">3 задачи</span>
+                <span id="calc-scale-max">6 задач</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calc-format-select" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2" id="calc-lbl-format">
+                  3. Формат кадра
+                </label>
+                <select id="calc-format-select" class="w-full bg-black border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white"></select>
+              </div>
+
+              <div>
+                <label for="calc-urgency-select" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2" id="calc-lbl-urgency">
+                  4. Сроки сдачи
+                </label>
+                <select id="calc-urgency-select" class="w-full bg-black border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white"></select>
+              </div>
+            </div>
+
+            <div>
+              <label for="calc-client-note" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2" id="calc-lbl-note">
+                5. Кратко о задаче (по желанию)
+              </label>
+              <input type="text" id="calc-client-note" placeholder="Ниша, идея ролика или ссылка на референс..." class="w-full bg-black border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white" />
+            </div>
+          </div>
+
+          <!-- Right: Summary Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-white text-black p-6 sm:p-9 shadow-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-black/10 pb-4 gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-zinc-500" id="calc-summary-tag">
+                  Смета проекта
+                </span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-black text-white shrink-0" id="calc-timeline-badge">
+                  3–5 дней
+                </span>
+              </div>
+
+              <div class="mt-5 sm:mt-6">
+                <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500" id="calc-total-label">
+                  Стоимость проекта
+                </div>
+                <div class="text-3xl sm:text-5xl font-black tracking-tight mt-1" id="calc-total-price">
+                  18 000 ₽
+                </div>
+                <div class="text-xs text-zinc-600 mt-1.5 leading-relaxed" id="calc-prepay-note">
+                  Предоплата 50% (9 000 ₽) • 2 раунда правок включены
+                </div>
+              </div>
+
+              <div class="mt-5 sm:mt-6">
+                <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2" id="calc-brief-heading">
+                  Готовая заявка
+                </div>
+                <pre id="calc-brief-preview" class="bg-zinc-100 border border-black/10 rounded-xl p-3.5 sm:p-4 text-xs font-sans text-zinc-900 whitespace-pre-wrap break-words leading-relaxed select-all"></pre>
+              </div>
+            </div>
+
+            <div class="mt-6 sm:mt-7 space-y-2.5">
+              <button type="button" id="btn-copy-brief" class="w-full py-3.5 px-5 rounded-full border-2 border-black text-black hover:bg-zinc-100 font-semibold text-xs sm:text-sm transition">
+                1. Скопировать текст заявки
+              </button>
+
+              <a id="btn-telegram-direct" href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-5 rounded-full bg-black text-white hover:bg-zinc-800 font-semibold text-xs sm:text-sm transition flex items-center justify-center text-center gap-2 shadow-lg">
+                <span id="btn-tg-label">2. Открыть Telegram (@sldkvprod) и отправить →</span>
+              </a>
+
+              <div class="text-[11px] sm:text-xs text-center text-zinc-500 pt-1" id="calc-response-time">
+                При нажатии на кнопку Telegram текст заявки также копируется автоматически
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: ABOUT US PAGE (about.html)                                    -->
+  <!-- ===================================================================== -->
+  <section id="view-about" class="hidden flex-grow pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-8 max-w-[1320px] mx-auto w-full">
+    <div class="border-b border-white/10 pb-10 sm:pb-12">
+      <button type="button" id="btn-about-back" class="mb-5 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/5 hover:bg-white hover:text-black text-xs font-semibold transition">
+        ← На главную
+      </button>
+      <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-2 sm:mb-3" id="about-kicker">
+        О СТУДИИ • SLDKV.CO
+      </div>
+      <h1 class="section-heading uppercase" id="about-title">
+        МЫ СОЗДАЁМ AI-РОЛИКИ
+      </h1>
+      <p class="mt-5 sm:mt-6 max-w-3xl text-sm sm:text-xl text-zinc-200 leading-relaxed" id="about-lead">
+        SLDKV.CO — независимая студия AI-видеопродакшна. Мы придумываем, генерируем и монтируем AI-видеоролики под ключ для бизнеса, мероприятий, соцсетей и творческих проектов, когда клиенту нужен выразительный визуал без затрат на классические съёмки.
+      </p>
+    </div>
+
+    <div class="py-10 sm:py-12">
+      <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight mb-6 sm:mb-8" id="about-what-heading">
+        Чем конкретно мы занимаемся
+      </h2>
+      <div id="about-pillars-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6"></div>
+    </div>
+
+    <div class="py-10 sm:py-12 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+      <div class="lg:col-span-5">
+        <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight" id="about-why-heading">
+          Как устроена работа над роликом
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed" id="about-why-desc">
+          Мы не отдаём сырые нейросетевые кадры. Каждое видео проходит полноценный режиссёрский цикл: от идеи и раскадровки до чистового монтажа, цвета и звука.
+        </p>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5" id="about-advantages-grid"></div>
+    </div>
+
+    <div class="pt-8 sm:pt-10 border-t border-white/10">
+      <div class="rounded-[24px] bg-white text-black p-6 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8">
+        <div class="max-w-xl">
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-500" id="about-founder-tag">
+            ОСНОВАТЕЛЬ И РЕЖИССЁР • МИХАИЛ СЛАДКОВ
+          </div>
+          <h3 class="text-xl sm:text-3xl font-black tracking-tight mt-2" id="about-founder-title">
+            Прямая работа с автором без посредников
+          </h3>
+          <p class="text-xs sm:text-base text-zinc-700 mt-2.5 sm:mt-3 leading-relaxed" id="about-founder-desc">
+            Все проекты от сценария и подбора визуального стиля до финального монтажа и саунд-дизайна я веду лично. Мы заранее оговариваем реальные возможности AI-генерации под вашу задачу и фиксируем чек на берегу.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row w-full md:w-auto gap-3 shrink-0">
+          <button type="button" id="about-go-port" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full bg-black text-white font-semibold text-sm hover:bg-zinc-800 transition">
+            Смотреть портфолио →
+          </button>
+          <button type="button" id="about-go-price" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full border-2 border-black text-black font-semibold text-sm hover:bg-zinc-100 transition">
+            Тарифы и расчёт
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: PORTFOLIO PAGE (portfolio.html with real YouTube links)       -->
+  <!-- ===================================================================== -->
+  <section id="view-portfolio" class="hidden flex-grow pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-8 max-w-[1320px] mx-auto w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-white/10 pb-8 sm:pb-10">
+      <div>
+        <button type="button" id="btn-back-to-home" class="mb-4 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/5 hover:bg-white hover:text-black text-xs font-semibold transition">
+          ← На главную
+        </button>
+        <h1 class="section-heading uppercase" id="port-view-title">
+          ПОРТФОЛИО
+        </h1>
+      </div>
+      <p class="max-w-md text-sm sm:text-base text-zinc-400 leading-relaxed" id="port-view-sub">
+        Примеры наших работ: сюжетные AI-ролики, сериальные форматы, промо для мероприятий и вертикальные визуалы SLDKV VISION.
+      </p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="flex flex-wrap items-center gap-2 mt-6 sm:mt-8" id="port-filter-bar">
+      <button type="button" data-pcat="all" class="pcat-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black transition">
+        Все работы (6)
+      </button>
+      <button type="button" data-pcat="main" class="pcat-btn px-4 py-2.5 rounded-full text-xs font-semibold border border-white/15 text-zinc-300 hover:border-white transition">
+        Горизонтальные AI-ролики (16:9)
+      </button>
+      <button type="button" data-pcat="vision" class="pcat-btn px-4 py-2.5 rounded-full text-xs font-semibold border border-white/15 text-zinc-300 hover:border-white transition">
+        SLDKV VISION (Shorts 9:16)
+      </button>
+    </div>
+
+    <div id="portfolio-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-6 sm:mt-8"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-10 px-4 sm:px-8 max-w-[1320px] mx-auto w-full">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-400">
+      <div class="font-bold text-white text-sm tracking-tight">
+        SLDKV.CO — Mikhail Sladkov
+      </div>
+      <div class="flex flex-wrap items-center gap-5 sm:gap-6">
+        <button type="button" id="footer-about-link" class="text-white hover:underline font-medium py-1">
+          О нас
+        </button>
+        <button type="button" id="footer-portfolio-link" class="text-white hover:underline font-medium py-1">
+          Портфолио
+        </button>
+        <a href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer" class="text-white hover:underline font-medium py-1">
+          Telegram: @sldkvprod
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast-box" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 px-5 py-3 rounded-full bg-white text-black text-xs font-semibold text-center shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    Скопировано
+  </div>
+
+  <script>
+    const state = {
+      lang: 'ru',
+      view: 'home',
+      portCat: 'all',
+      calcService: 'pilot',
+      calcScale: 1,
+      calcFormat: 'standard',
+      calcUrgency: 'normal',
+      calcNote: ''
+    };
+
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 'work-1',
+        category: 'main',
+        tagRu: 'Горизонтальный ролик • 16:9',
+        tagEn: 'Horizontal AI Film • 16:9',
+        titleRu: 'ПЕРВОЕ ЯВЛЕНИЕ SLDKVCO',
+        titleEn: 'FIRST APPARITION OF SLDKVCO',
+        descRu: 'Авторский концептуальный AI-ролик студии SLDKV.CO: режиссура, генерация сцен, монтаж и саунд-дизайн.',
+        descEn: 'Conceptual AI video showcasing the visual direction, editing, and sound design of SLDKV.CO.',
+        youtubeUrl: 'https://youtu.be/e2KVLUryZXU',
+        videoId: 'e2KVLUryZXU'
+      },
+      {
+        id: 'work-2',
+        category: 'main',
+        tagRu: 'История и Ивент • 16:9',
+        tagEn: 'Heritage & Event • 16:9',
+        titleRu: 'Исторический ролик про ЮС БАЙКАЛ',
+        titleEn: 'YOUTH BAIKAL — Historical AI Video',
+        descRu: 'Историческая AI-стилизация и атмосферный видеоролик, созданный специально для мероприятия Youth Baikal.',
+        descEn: 'Historical AI visual reconstruction and promotional video created for the Youth Baikal conference.',
+        youtubeUrl: 'https://youtu.be/pra3ClIpZds',
+        videoId: 'pra3ClIpZds'
+      },
+      {
+        id: 'work-3',
+        category: 'main',
+        tagRu: 'AI-Рилс-Сериал',
+        tagEn: 'Episodic AI Series',
+        titleRu: 'Сериал про KAI и PINKY — AI-рилс-сериал',
+        titleEn: 'KAI & PINKY — AI Reel Series',
+        descRu: 'Сюжетный AI-сериал с постоянными персонажами, выдержанным визуальным стилем и динамичной подачей.',
+        descEn: 'Narrative AI video series with recurring characters, cohesive visual styling, and dynamic editing.',
+        youtubeUrl: 'https://youtu.be/QS-bj-nfksw?si=2yCDwbf-owHARYoH',
+        videoId: 'QS-bj-nfksw'
+      },
+      {
+        id: 'work-4',
+        category: 'vision',
+        tagRu: 'SLDKV VISION • Shorts 9:16',
+        tagEn: 'SLDKV VISION • Shorts 9:16',
+        titleRu: 'SLDKV VISION 1',
+        titleEn: 'SLDKV VISION 1',
+        descRu: 'Вертикальный AI-ролик и визуальный концепт направления SLDKV VISION для соцсетей.',
+        descEn: 'Vertical AI video and visual concept from the SLDKV VISION series for social media.',
+        youtubeUrl: 'https://youtube.com/shorts/_DtVfLdzZss',
+        videoId: '_DtVfLdzZss'
+      },
+      {
+        id: 'work-5',
+        category: 'vision',
+        tagRu: 'SLDKV VISION • Shorts 9:16',
+        tagEn: 'SLDKV VISION • Shorts 9:16',
+        titleRu: 'SLDKV VISION 2',
+        titleEn: 'SLDKV VISION 2',
+        descRu: 'Динамичный вертикальный AI-рилс с акцентом на атмосферу, свет и ритмичный монтаж.',
+        descEn: 'Dynamic vertical AI reel focused on atmosphere, lighting, and rhythmic pacing.',
+        youtubeUrl: 'https://youtube.com/shorts/xkAvfmRXriE',
+        videoId: 'xkAvfmRXriE'
+      },
+      {
+        id: 'work-6',
+        category: 'vision',
+        tagRu: 'SLDKV VISION • Shorts 9:16',
+        tagEn: 'SLDKV VISION • Shorts 9:16',
+        titleRu: 'SLDKV VISION 3',
+        titleEn: 'SLDKV VISION 3',
+        descRu: 'Концептуальный вертикальный AI-ролик из серии SLDKV VISION для брендов и креативных релизов.',
+        descEn: 'Conceptual vertical AI video from the SLDKV VISION collection for brands and releases.',
+        youtubeUrl: 'https://youtube.com/shorts/hlZjtPHQKuI',
+        videoId: 'hlZjtPHQKuI'
+      }
+    ];
+
+    const aboutPillars = [
+      {
+        num: '01',
+        titleRu: 'Промо и презентационные AI-ролики',
+        titleEn: 'Promotional & Presentation AI Videos',
+        descRu: 'Создаём концептуальные видеоролики для бизнеса, форумов, застройщиков и локальных брендов, когда нужно ярко презентовать идею, событие или продукт.',
+        descEn: 'We create conceptual AI videos for businesses, events, developers, and brands looking to present an idea, event, or product vividly.'
+      },
+      {
+        num: '02',
+        titleRu: 'Вертикальные AI-рилсы и мини-сериалы',
+        titleEn: 'Vertical AI Reels & Mini-Series',
+        descRu: 'Делаем вертикальные ролики (Reels, Shorts) и сюжетные AI-сериалы с постоянными героями и узнаваемой атмосферой для продвижения в соцсетях.',
+        descEn: 'We produce vertical videos (Reels, Shorts) and episodic narrative AI series with recurring characters and distinct atmosphere.'
+      },
+      {
+        num: '03',
+        titleRu: 'Графика TouchDesigner, монтаж и звук',
+        titleEn: 'TouchDesigner Visuals, Editing & Sound',
+        descRu: 'Собираем генеративные фоны и визуалы в TouchDesigner, делаем динамичный монтаж в Premiere Pro, цветокоррекцию в DaVinci Resolve и пишем атмосферный звук.',
+        descEn: 'We design generative visuals in TouchDesigner, edit in Premiere Pro, color grade in DaVinci Resolve, and craft original atmospheric audio.'
+      }
+    ];
+
+    const aboutAdvantages = [
+      {
+        titleRu: 'Режиссёрская раскадровка',
+        titleEn: 'Storyboard-First Approach',
+        descRu: 'Сначала утверждаем концепцию и ключевые статичные кадры по стилю, и только после этого переходим к анимации и монтажу.',
+        descEn: 'We align on the concept and key static style frames first before animating and assembling the final cut.'
+      },
+      {
+        titleRu: 'Честные сроки (от 3 дней)',
+        titleEn: 'Realistic Turnaround (From 3 Days)',
+        descRu: 'Один пилотный AI-ролик собирается за 3–5 дней, а серия роликов или абонемент ведутся по понятному графику без срывов.',
+        descEn: 'A single pilot AI video takes 3–5 days, while multi-video packs and retainers follow a clear, reliable schedule.'
+      },
+      {
+        titleRu: 'Чистый монтаж и саунд-дизайн',
+        titleEn: 'Polished Editing & Sound Design',
+        descRu: 'Дорабатываем каждый ролик вручную: вычищаем склейки, добавляем титры, звуковые акценты и музыкальное сопровождение.',
+        descEn: 'Every video is hand-finished with clean cuts, typography, sound effects, and fitting musical scoring.'
+      },
+      {
+        titleRu: 'Фиксированная цена на старте',
+        titleEn: 'Fixed Upfront Pricing',
+        descRu: 'Никаких скрытых доплат за часы: стоимость и объём правок (2 итерации по таймкодам) фиксируются до начала работы.',
+        descEn: 'No surprise hourly fees: total cost and revision rounds (2 structured passes) are locked in before we start.'
+      }
+    ];
+
+    const uiText = {
+      ru: {
+        nav_about_btn: 'О нас',
+        nav_portfolio_btn: 'Портфолио',
+        toggle_btn: 'EN / $',
+        hero_tag: 'Студия AI-продакшна • Создание AI-роликов',
+        hero_subtitle: 'Мы занимаемся AI-продакшном и создаём коммерческие, сюжетные и имиджевые AI-ролики под ключ для бизнеса, мероприятий и соцсетей.',
+        hero_btn_primary: 'Смотреть тарифы',
+        hero_btn_secondary: 'Рассчитать проект →',
+        hero_bottom_left: 'Выразительные AI-ролики с авторским монтажом и звуком без затрат на съёмочную группу.',
+        hero_white_title: 'Фиксированный чек и понятные сроки',
+        hero_white_sub: 'Пилотный AI-ролик за 3–5 дней • Общение в чате без лишних созвонов',
+        hero_white_port_btn: 'Портфолио →',
+        dir_heading: 'Что мы создаём',
+        dir_subheading: 'Производство AI-видеороликов под ключ: от согласования ключевых кадров и генерации сцен до чистового монтажа, графики TouchDesigner и саунд-дизайна.',
+        price_heading: 'Тарифы и абонементы',
+        price_subheading: 'Твёрдые цены за готовые AI-ролики. Выбери разовый пилотный проект, ежемесячный абонемент или пакет из серии роликов.',
+        price_cur_ru: 'В рублях (₽)',
+        price_cur_en: 'USD ($)',
+        std_heading: 'Как мы работаем',
+        std_subheading: 'Понятный процесс без скрытых доплат и затянутых согласований.',
+        calc_title: 'Рассчитать стоимость проекта',
+        calc_subtitle: 'Отметь нужный формат и количество роликов — калькулятор сразу покажет ориентировочную сумму и соберёт короткую заявку для отправки в Telegram.',
+        calc_lbl_service: '1. Формат работы',
+        calc_lbl_scale: '2. Количество роликов / проектов',
+        calc_scale_min: '1 задача',
+        calc_scale_mid: '3 задачи',
+        calc_scale_max: '6 задач',
+        calc_lbl_format: '3. Формат кадра',
+        calc_lbl_urgency: '4. Сроки сдачи',
+        calc_lbl_note: '5. Кратко о задаче (по желанию)',
+        calc_note_placeholder: 'Ниша, идея ролика или ссылка на референс...',
+        calc_summary_tag: 'Смета проекта',
+        calc_total_label: 'Стоимость проекта',
+        calc_brief_heading: 'Готовая заявка',
+        btn_copy_brief: '1. Скопировать текст заявки',
+        btn_tg_label: '2. Открыть Telegram (@sldkvprod) и отправить →',
+        calc_response_time: 'При нажатии на кнопку Telegram текст заявки также копируется автоматически',
+        footer_about_link: 'О нас',
+        footer_portfolio_link: 'Портфолио',
+        toast_copied: 'Заявка скопирована! Вставь её в диалог @sldkvprod',
+        btn_back_to_home: '← На главную',
+        btn_about_back: '← На главную',
+        port_view_title: 'ПОРТФОЛИО',
+        port_view_sub: 'Примеры наших работ: сюжетные AI-ролики, сериальные форматы, промо для мероприятий и вертикальные визуалы SLDKV VISION.',
+        about_kicker: 'О СТУДИИ • SLDKV.CO',
+        about_title: 'МЫ СОЗДАЁМ AI-РОЛИКИ',
+        about_lead: 'SLDKV.CO — независимая студия AI-видеопродакшна. Мы придумываем, генерируем и монтируем AI-видеоролики под ключ для бизнеса, мероприятий, соцсетей и творческих проектов, когда клиенту нужен выразительный визуал без затрат на классические съёмки.',
+        about_what_heading: 'Чем конкретно мы занимаемся',
+        about_why_heading: 'Как устроена работа над роликом',
+        about_why_desc: 'Мы не отдаём сырые нейросетевые кадры. Каждое видео проходит полноценный режиссёрский цикл: от идеи и раскадровки до чистового монтажа, цвета и звука.',
+        about_founder_tag: 'ОСНОВАТЕЛЬ И РЕЖИССЁР • МИХАИЛ СЛАДКОВ',
+        about_founder_title: 'Прямая работа с автором без посредников',
+        about_founder_desc: 'Все проекты от сценария и подбора визуального стиля до финального монтажа и саунд-дизайна я веду лично. Мы заранее оговариваем реальные возможности AI-генерации под вашу задачу и фиксируем чек на берегу.',
+        about_go_port: 'Смотреть портфолио →',
+        about_go_price: 'Тарифы и расчёт'
+      },
+      en: {
+        nav_about_btn: 'About Us',
+        nav_portfolio_btn: 'Portfolio',
+        toggle_btn: 'RU / ₽',
+        hero_tag: 'AI Video Production Studio • Custom AI Videos',
+        hero_subtitle: 'We specialize in AI video production — creating commercial, narrative, and brand AI videos for businesses, events, and social media.',
+        hero_btn_primary: 'View Pricing',
+        hero_btn_secondary: 'Estimate Project →',
+        hero_bottom_left: 'Distinctive AI videos with custom editing and sound design without traditional film crew expenses.',
+        hero_white_title: 'Fixed Pricing & Realistic Timelines',
+        hero_white_sub: 'Pilot AI Video in 3–5 Days • Direct Written Workflow',
+        hero_white_port_btn: 'Portfolio →',
+        dir_heading: 'What We Create',
+        dir_subheading: 'Turnkey AI video production: from keyframe approval and scene synthesis to final editing, TouchDesigner graphics, and sound design.',
+        price_heading: 'Packages & Retainers',
+        price_subheading: 'Fixed pricing for finished AI videos. Choose a single pilot video, a monthly retainer, or a multi-video campaign pack.',
+        price_cur_ru: 'RUB (₽)',
+        price_cur_en: 'USD ($)',
+        std_heading: 'How We Work',
+        std_subheading: 'A straightforward production process with no hidden fees or endless meetings.',
+        calc_title: 'Estimate Your Project',
+        calc_subtitle: 'Select your format and quantity below to see an instant estimate and generate a brief to send on Telegram.',
+        calc_lbl_service: '1. Production Format',
+        calc_lbl_scale: '2. Number of Videos / Projects',
+        calc_scale_min: '1 video',
+        calc_scale_mid: '3 videos',
+        calc_scale_max: '6 videos',
+        calc_lbl_format: '3. Aspect Ratio & Delivery',
+        calc_lbl_urgency: '4. Delivery Timeline',
+        calc_lbl_note: '5. Project Details or Reference Link (Optional)',
+        calc_note_placeholder: 'Brand niche, video idea, or reference URL...',
+        calc_summary_tag: 'Project Estimate',
+        calc_total_label: 'Estimated Cost',
+        calc_brief_heading: 'Ready-to-Send Brief',
+        btn_copy_brief: '1. Copy Project Brief',
+        btn_tg_label: '2. Open Telegram (@sldkvprod) & Send →',
+        calc_response_time: 'Clicking the Telegram button also auto-copies your brief to clipboard',
+        footer_about_link: 'About Us',
+        footer_portfolio_link: 'Portfolio',
+        toast_copied: 'Brief copied! Paste it into your chat with @sldkvprod',
+        btn_back_to_home: '← Back to Home',
+        btn_about_back: '← Back to Home',
+        port_view_title: 'PORTFOLIO',
+        port_view_sub: 'Selected works: narrative AI videos, episodic reel series, event promos, and vertical SLDKV VISION shorts.',
+        about_kicker: 'ABOUT THE STUDIO • SLDKV.CO',
+        about_title: 'WE CREATE AI VIDEOS',
+        about_lead: 'SLDKV.CO is an independent AI video production studio. We concept, generate, and edit turnkey AI videos for businesses, events, social media, and creative projects needing distinctive visuals without traditional film crew overhead.',
+        about_what_heading: 'What Exactly We Do',
+        about_why_heading: 'How Our Production Process Works',
+        about_why_desc: 'We never deliver raw AI generations. Every video goes through a complete director workflow: from concept and key frames to final editing, color grading, and sound.',
+        about_founder_tag: 'FOUNDER & DIRECTOR • MIKHAIL SLADKOV',
+        about_founder_title: 'Direct Collaboration With the Director',
+        about_founder_desc: 'Every project from concept and visual styling to final editing and sound design is handled personally by me. We align honestly on what AI synthesis can achieve for your brief and lock in a flat price upfront.',
+        about_go_port: 'View Portfolio →',
+        about_go_price: 'Pricing & Estimator'
+      }
+    };
+
+    const directionsData = [
+      {
+        serviceId: 'pilot',
+        titleRu: 'Промо и презентационные AI-ролики',
+        titleEn: 'Promotional & Presentation AI Videos',
+        descRu: 'Концептуальные AI-ролики для бизнеса, форумов, застройщиков и брендов. Ярко показываем идею, атмосферу или продукт без выезда съёмочной группы.',
+        descEn: 'Conceptual AI videos for businesses, events, developers, and brands looking to showcase an idea or product without physical film crews.',
+        priceRu: 'от 18 000 ₽ за ролик',
+        priceEn: 'From $500 per video',
+        benefitRu: 'Готовый AI-ролик за 3–5 дней под ключ',
+        benefitEn: 'Turnkey AI video delivered in 3–5 days'
+      },
+      {
+        serviceId: 'retainer',
+        titleRu: 'Регулярный AI-контент (Абонемент)',
+        titleEn: 'Monthly AI Video Retainer',
+        descRu: 'Производство 4 готовых AI-роликов (вертикальных Reels/Shorts или горизонтальных) каждый месяц за фиксированный абонемент.',
+        descEn: 'Consistent monthly production of 4 finished AI videos (vertical Reels/Shorts or horizontal) for one flat fee.',
+        priceRu: '50 000 ₽ / месяц',
+        priceEn: '$1,500 / month',
+        benefitRu: 'Берём до 3 проектов в месяц для сохранения качества',
+        benefitEn: 'Limited to 3 active clients for dedicated attention'
+      },
+      {
+        serviceId: 'pipeline',
+        titleRu: 'Серия AI-роликов или мини-сериал (5–8 шт.)',
+        titleEn: 'Multi-Video AI Pack or Mini-Series (5–8 Videos)',
+        descRu: 'Пакет из 5–8 AI-роликов, объединённых общим сюжетом, персонажами или визуальным стилем бренда для рекламной кампании или запуска.',
+        descEn: 'A cohesive package of 5–8 AI videos sharing unified characters, story, or brand visual style for a campaign launch.',
+        priceRu: '65 000 ₽ за пакет',
+        priceEn: '$1,800 per campaign pack',
+        benefitRu: 'Выгоднее разовых заказов + единая стилистика',
+        benefitEn: 'Cohesive visual world across the entire series'
+      },
+      {
+        serviceId: 'sync',
+        titleRu: 'Графика TouchDesigner и Саунд-дизайн',
+        titleEn: 'TouchDesigner Visuals & Original Sound',
+        descRu: 'Генеративные аудиореактивные визуалы в TouchDesigner для экранов и релизов, а также написание атмосферного авторского саундтрека.',
+        descEn: 'Audio-reactive TouchDesigner visuals for screens and releases, or original guitar/synth soundtracks for videos and indie projects.',
+        priceRu: 'от 25 000 ₽ / проект',
+        priceEn: 'From $450 / custom project',
+        benefitRu: 'Оригинальный визуал и звук под вашу задачу',
+        benefitEn: 'Custom visuals and audio tailored to your brief'
+      }
+    ];
+
+    const pricingData = [
+      {
+        id: 'pilot',
+        tagRu: 'Разовый старт',
+        tagEn: 'Single Video',
+        nameRu: 'Пилотный AI-ролик',
+        nameEn: 'Pilot AI Video',
+        priceRu: '18 000 ₽',
+        priceEn: '$500',
+        periodRu: '1 ролик под ключ • 3–5 дней',
+        periodEn: '1 turnkey video • 3–5 days',
+        descRu: 'Удобный формат, чтобы протестировать работу со студией на одном конкретном ролике.',
+        descEn: 'Ideal entry format to test our workflow and visual style on a single AI video.',
+        itemsRu: [
+          '1 готовый AI-ролик (15–30 сек, 9:16 или 16:9)',
+          'Согласование ключевых кадров до анимации',
+          'Чистовой монтаж, цветокоррекция и звук',
+          '2 раунда правок по таймкодам'
+        ],
+        itemsEn: [
+          '1 finished AI video (15–30s, 9:16 or 16:9)',
+          'Keyframe style approval before animation',
+          'Full editing, color grade & sound design',
+          '2 structured revision rounds included'
+        ],
+        featured: false
+      },
+      {
+        id: 'retainer',
+        tagRu: 'Постоянная работа',
+        tagEn: 'Most Popular',
+        nameRu: 'Абонемент (4 ролика)',
+        nameEn: 'Monthly Retainer',
+        priceRu: '50 000 ₽',
+        priceEn: '$1,500',
+        periodRu: 'в месяц • 4 AI-ролика под ключ',
+        periodEn: 'per month • 4 finished AI videos',
+        descRu: 'Стабильный выпуск 4 качественных AI-роликов в месяц для вашего бренда или канала.',
+        descEn: 'Steady monthly output of 4 custom AI videos for your brand or media channel.',
+        itemsRu: [
+          '4 готовых AI-ролика каждый месяц',
+          'Выдержанный визуальный стиль или сквозные герои',
+          'Общение в Telegram без долгих планёрок',
+          'Передача готовых мастер-файлов для публикации'
+        ],
+        itemsEn: [
+          '4 finished AI videos delivered monthly',
+          'Consistent visual direction or recurring characters',
+          'Direct written communication on Telegram',
+          'Ready-to-publish master video files'
+        ],
+        featured: true
+      },
+      {
+        id: 'pipeline',
+        tagRu: 'Пакетное решение',
+        tagEn: 'Campaign Pack',
+        nameRu: 'Серия AI-роликов (Пакет)',
+        nameEn: 'AI Video Suite (5–8x)',
+        priceRu: '65 000 ₽',
+        priceEn: '$1,800',
+        periodRu: 'серия 5–8 роликов • 7–12 дней',
+        periodEn: '5–8 video suite • 7–12 days',
+        descRu: 'Серия роликов в едином стиле или сюжетный AI-сериал под запуск проекта или мероприятия.',
+        descEn: 'A series of cohesive AI videos or an episodic mini-series for a campaign or event launch.',
+        itemsRu: [
+          'Серия из 5–8 единых по стилю AI-роликов',
+          'Проработка общей концепции и персонажей',
+          'Монтаж, титры, графика и сведение звука',
+          'Готовность под Reels, Shorts или экраны'
+        ],
+        itemsEn: [
+          'Suite of 5–8 cohesive AI videos',
+          'Unified concept and character styling',
+          'Editing, motion titles & audio mix',
+          'Formatted for Reels, Shorts, or event screens'
+        ],
+        featured: false
+      },
+      {
+        id: 'sync',
+        tagRu: 'Графика и Звук',
+        tagEn: 'Visuals & Audio',
+        nameRu: 'TouchDesigner / Саунд',
+        nameEn: 'TD Visuals / Custom Audio',
+        priceRu: '25 000 ₽',
+        priceEn: '$450',
+        periodRu: 'за визуал-проект или трек',
+        periodEn: 'per visual loop or custom track',
+        descRu: 'Генеративный визуал в TouchDesigner для экранов/клипов или авторский атмосферный саундтрек.',
+        descEn: 'Custom audio-reactive TouchDesigner visual piece or original soundtrack.',
+        itemsRu: [
+          'Генеративный видеоролик или патч .tox',
+          'Либо оригинальный саундтрек (WAV 24-bit)',
+          'Передача прав на использование в проекте',
+          'Настройка под ваши технические требования'
+        ],
+        itemsEn: [
+          'Generative visual video or custom .tox file',
+          'Or original mastered soundtrack (24-bit WAV)',
+          'Cleared usage rights for your project',
+          'Tailored to your technical requirements'
+        ],
+        featured: false
+      }
+    ];
+
+    const standardsData = [
+      {
+        num: '01',
+        titleRu: 'Фиксированная цена',
+        titleEn: 'Fixed Upfront Price',
+        descRu: 'Стоимость согласуется до старта работ и не растёт в процессе. Никакой почасовой оплаты.'
+      },
+      {
+        num: '02',
+        titleRu: 'Общение в чате без созвонов',
+        titleEn: 'Written Chat Workflow',
+        descRu: 'Все задачи, референсы и правки обсуждаются письменно в Telegram — вся история всегда под рукой.'
+      },
+      {
+        num: '03',
+        titleRu: 'Согласование по этапам',
+        titleEn: 'Step-by-Step Approval',
+        descRu: 'Сначала утверждаем ключевые кадры и стиль, затем делаем анимацию и монтаж. Включено 2 раунда правок.'
+      },
+      {
+        num: '04',
+        titleRu: 'Старт по предоплате 50%',
+        titleEn: '50% Deposit to Start',
+        descRu: 'Работа начинается после предоплаты 50%, оставшиеся 50% — после демонстрации готового ролика.'
+      }
+    ];
+
+    const standardsDescEn = [
+      'The total price is agreed upon before we start and never inflates mid-project. Zero hourly billing.',
+      'All references, previews, and edits are handled in writing on Telegram so nothing gets lost.',
+      'We approve key static style frames first before animating and editing. Includes 2 structured revision rounds.',
+      'Production begins with a 50% deposit, with the remaining 50% upon final video preview.'
+    ];
+
+    const calcServicesList = [
+      {
+        id: 'pilot',
+        titleRu: 'Пилотный AI-ролик (1 шт.)',
+        titleEn: 'Pilot AI Video (Single Asset)',
+        subRu: '18 000 ₽ • 3–5 дней',
+        subEn: '$500 • 3–5 days'
+      },
+      {
+        id: 'retainer',
+        titleRu: 'Абонемент (4 AI-ролика в месяц)',
+        titleEn: 'Monthly Retainer (4 AI Videos / mo)',
+        subRu: '50 000 ₽ / месяц',
+        subEn: '$1,500 / month'
+      },
+      {
+        id: 'pipeline',
+        titleRu: 'Серия AI-роликов (5–8 шт. / Кампания)',
+        titleEn: 'AI Video Suite (5–8 Videos)',
+        subRu: '65 000 ₽ • 7–12 дней',
+        subEn: '$1,800 • 7–12 days'
+      },
+      {
+        id: 'sync',
+        titleRu: 'TouchDesigner визуал / Саундтрек',
+        titleEn: 'TouchDesigner Visual / Custom Score',
+        subRu: '25 000 ₽ • кастомный проект',
+        subEn: '$450 • custom project'
+      }
+    ];
+
+    const formatOptions = {
+      ru: [
+        { value: 'standard', label: 'Один формат на выбор (9:16 или 16:9)' },
+        { value: 'dual', label: 'Два формата: 16:9 + вертикальная версия 9:16 (+20%)' },
+        { value: 'source', label: 'Готовый ролик + проектные файлы (+35%)' }
+      ],
+      en: [
+        { value: 'standard', label: 'Single Aspect Ratio (9:16 or 16:9)' },
+        { value: 'dual', label: 'Dual Delivery: 16:9 + 9:16 Vertical Cut (+20%)' },
+        { value: 'source', label: 'Finished Video + Open Project Files (+35%)' }
+      ]
+    };
+
+    const urgencyOptions = {
+      ru: [
+        { value: 'normal', label: 'Стандартный график (3–7 дней)' },
+        { value: 'express', label: 'Срочный приоритет (+30%)' }
+      ],
+      en: [
+        { value: 'normal', label: 'Standard Schedule (3–7 days)' },
+        { value: 'express', label: 'Priority Rush Schedule (+30%)' }
+      ]
+    };
+
+    function switchView(targetView) {
+      state.view = targetView;
+      const homeEl = document.getElementById('view-home');
+      const aboutEl = document.getElementById('view-about');
+      const portEl = document.getElementById('view-portfolio');
+
+      homeEl.classList.add('hidden');
+      aboutEl.classList.add('hidden');
+      portEl.classList.add('hidden');
+
+      if (targetView === 'about') {
+        aboutEl.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (targetView === 'portfolio') {
+        portEl.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        homeEl.classList.remove('hidden');
+      }
+      renderPage();
+    }
+
+    function renderAboutSection() {
+      document.getElementById('about-pillars-grid').innerHTML = aboutPillars.map(p => `
+        <div class="studio-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-zinc-500">${p.num}</div>
+            <h3 class="text-lg sm:text-xl font-bold mt-2.5 tracking-tight">${state.lang === 'ru' ? p.titleRu : p.titleEn}</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2.5 leading-relaxed">${state.lang === 'ru' ? p.descRu : p.descEn}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('about-advantages-grid').innerHTML = aboutAdvantages.map(a => `
+        <div class="studio-card p-5 sm:p-6">
+          <h3 class="text-sm sm:text-base font-bold text-white">${state.lang === 'ru' ? a.titleRu : a.titleEn}</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${state.lang === 'ru' ? a.descRu : a.descEn}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderPortfolioSection() {
+      const catLabels = {
+        all: state.lang === 'ru' ? 'Все работы (6)' : 'All Works (6)',
+        main: state.lang === 'ru' ? 'Горизонтальные AI-ролики (16:9)' : 'Horizontal AI Videos (16:9)',
+        vision: state.lang === 'ru' ? 'SLDKV VISION (Shorts 9:16)' : 'SLDKV VISION (Shorts 9:16)'
+      };
+
+      document.querySelectorAll('.pcat-btn').forEach(btn => {
+        const c = btn.getAttribute('data-pcat');
+        btn.textContent = catLabels[c];
+        btn.className = c === state.portCat
+          ? 'pcat-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black transition'
+          : 'pcat-btn px-4 py-2.5 rounded-full text-xs font-semibold border border-white/15 text-zinc-300 hover:border-white transition';
+      });
+
+      const filtered = PORTFOLIO_ITEMS.filter(item => state.portCat === 'all' || item.category === state.portCat);
+      const grid = document.getElementById('portfolio-cards-grid');
+
+      grid.innerHTML = filtered.map(item => {
+        const tag = state.lang === 'ru' ? item.tagRu : item.tagEn;
+        const title = state.lang === 'ru' ? item.titleRu : item.titleEn;
+        const desc = state.lang === 'ru' ? item.descRu : item.descEn;
+
+        return `
+          <article class="studio-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-950 border border-white/10">
+                <iframe class="w-full h-full" loading="lazy" src="https://www.youtube.com/embed/${item.videoId}" title="${title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-4 sm:mt-5">
+                <span class="text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-zinc-200">${tag}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold mt-3 tracking-tight">${title}</h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${desc}</p>
+            </div>
+            <div class="mt-5 sm:mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+              <a href="${item.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:underline py-1">
+                ${state.lang === 'ru' ? 'Смотреть на YouTube ↗' : 'Watch on YouTube ↗'}
+              </a>
+              <button type="button" class="port-order-similar text-zinc-300 hover:text-white font-medium py-1">
+                ${state.lang === 'ru' ? 'Рассчитать ролик →' : 'Estimate Similar →'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.port-order-similar').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchView('home');
+          setTimeout(() => {
+            const briefEl = document.getElementById('brief');
+            if (briefEl) briefEl.scrollIntoView({ behavior: 'smooth' });
+          }, 50);
+        });
+      });
+    }
+
+    function renderPage() {
+      const t = uiText[state.lang];
+      document.documentElement.lang = state.lang;
+
+      const textIds = [
+        'nav-about-btn', 'nav-portfolio-btn', 'hero-tag', 'hero-subtitle',
+        'hero-btn-primary', 'hero-btn-secondary', 'hero-bottom-left',
+        'hero-white-title', 'hero-white-sub', 'hero-white-port-btn',
+        'dir-heading', 'dir-subheading', 'price-heading', 'price-subheading',
+        'price-cur-ru', 'price-cur-en', 'std-heading', 'std-subheading',
+        'calc-title', 'calc-subtitle', 'calc-lbl-service', 'calc-lbl-scale',
+        'calc-scale-min', 'calc-scale-mid', 'calc-scale-max', 'calc-lbl-format',
+        'calc-lbl-urgency', 'calc-lbl-note', 'calc-summary-tag', 'calc-total-label',
+        'calc-brief-heading', 'btn-copy-brief', 'btn-tg-label', 'calc-response-time',
+        'footer-about-link', 'footer-portfolio-link', 'btn-back-to-home', 'btn-about-back',
+        'port-view-title', 'port-view-sub', 'about-kicker', 'about-title', 'about-lead',
+        'about-what-heading', 'about-why-heading', 'about-why-desc',
+        'about-founder-tag', 'about-founder-title', 'about-founder-desc',
+        'about-go-port', 'about-go-price'
+      ];
+
+      textIds.forEach(id => {
+        const key = id.replace(/-/g, '_');
+        const el = document.getElementById(id);
+        if (el && t[key]) el.textContent = t[key];
+      });
+
+      document.getElementById('btn-lang-toggle').textContent = t.toggle_btn;
+      document.getElementById('calc-client-note').placeholder = t.calc_note_placeholder;
+
+      document.getElementById('nav-about-btn').className = state.view === 'about'
+        ? 'text-white font-semibold transition py-1'
+        : 'hover:text-white transition py-1';
+      document.getElementById('nav-portfolio-btn').className = state.view === 'portfolio'
+        ? 'text-white font-semibold transition py-1'
+        : 'hover:text-white transition py-1';
+
+      const btnRu = document.getElementById('price-cur-ru');
+      const btnEn = document.getElementById('price-cur-en');
+      if (state.lang === 'ru') {
+        btnRu.className = 'px-4 sm:px-5 py-2 rounded-full text-xs font-semibold bg-white text-black transition';
+        btnEn.className = 'px-4 sm:px-5 py-2 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition';
+      } else {
+        btnEn.className = 'px-4 sm:px-5 py-2 rounded-full text-xs font-semibold bg-white text-black transition';
+        btnRu.className = 'px-4 sm:px-5 py-2 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition';
+      }
+
+      renderDirections();
+      renderPricing();
+      renderStandards();
+      renderCalculatorControls();
+      updateCalculatorEstimate();
+      renderAboutSection();
+      renderPortfolioSection();
+    }
+
+    function renderDirections() {
+      const grid = document.getElementById('directions-grid');
+      grid.innerHTML = directionsData.map(d => {
+        const title = state.lang === 'ru' ? d.titleRu : d.titleEn;
+        const desc = state.lang === 'ru' ? d.descRu : d.descEn;
+        const price = state.lang === 'ru' ? d.priceRu : d.priceEn;
+        const benefit = state.lang === 'ru' ? d.benefitRu : d.benefitEn;
+        const cta = state.lang === 'ru' ? 'Выбрать →' : 'Select →';
+
+        return `
+          <article class="studio-card p-6 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-zinc-200">${price}</span>
+              </div>
+              <h3 class="text-lg sm:text-2xl font-bold mt-4 sm:mt-5 tracking-tight">${title}</h3>
+              <p class="text-xs sm:text-base text-zinc-400 mt-2.5 sm:mt-3 leading-relaxed">${desc}</p>
+            </div>
+            <div class="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+              <span class="text-xs text-zinc-300">${benefit}</span>
+              <a href="#brief" data-dir-srv="${d.serviceId}" class="dir-select-btn px-4 py-2 rounded-full bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition shrink-0">
+                ${cta}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.dir-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calcService = btn.getAttribute('data-dir-srv');
+          renderCalculatorControls();
+          updateCalculatorEstimate();
+        });
+      });
+    }
+
+    function renderPricing() {
+      const grid = document.getElementById('pricing-grid');
+      grid.innerHTML = pricingData.map(p => {
+        const tag = state.lang === 'ru' ? p.tagRu : p.tagEn;
+        const name = state.lang === 'ru' ? p.nameRu : p.nameEn;
+        const price = state.lang === 'ru' ? p.priceRu : p.priceEn;
+        const period = state.lang === 'ru' ? p.periodRu : p.periodEn;
+        const desc = state.lang === 'ru' ? p.descRu : p.descEn;
+        const items = state.lang === 'ru' ? p.itemsRu : p.itemsEn;
+        const btnLabel = state.lang === 'ru' ? 'Выбрать тариф' : 'Select Tier';
+
+        const cardCls = p.featured
+          ? 'rounded-[22px] bg-white text-black p-6 sm:p-8 flex flex-col justify-between shadow-2xl border-2 border-white'
+          : 'studio-card p-6 sm:p-8 flex flex-col justify-between';
+        const subCls = p.featured ? 'text-zinc-600' : 'text-zinc-400';
+        const dividerCls = p.featured ? 'border-black/10' : 'border-white/10';
+        const btnCls = p.featured
+          ? 'w-full py-3.5 rounded-full bg-black text-white hover:bg-zinc-800 text-xs font-semibold transition text-center block'
+          : 'w-full py-3.5 rounded-full bg-white text-black hover:bg-zinc-200 text-xs font-semibold transition text-center block';
+
+        return `
+          <div class="${cardCls}">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider ${subCls}">${tag}</div>
+              <h3 class="text-lg sm:text-xl font-bold mt-2">${name}</h3>
+              <div class="mt-4 sm:mt-5 pb-4 sm:pb-5 border-b ${dividerCls}">
+                <div class="text-3xl sm:text-4xl font-black tracking-tight">${price}</div>
+                <div class="text-xs ${subCls} mt-1">${period}</div>
+              </div>
+              <p class="text-xs sm:text-sm ${subCls} mt-4 leading-relaxed">${desc}</p>
+              <ul class="mt-4 sm:mt-5 space-y-2.5 text-xs sm:text-sm">
+                ${items.map(item => `<li class="flex items-start gap-2.5"><span>•</span><span>${item}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="mt-7 sm:mt-8">
+              <a href="#brief" data-tier-srv="${p.id}" class="tier-select-btn ${btnCls}">
+                ${btnLabel}
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.tier-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calcService = btn.getAttribute('data-tier-srv');
+          renderCalculatorControls();
+          updateCalculatorEstimate();
+        });
+      });
+    }
+
+    function renderStandards() {
+      const grid = document.getElementById('standards-grid');
+      grid.innerHTML = standardsData.map((s, idx) => {
+        const title = state.lang === 'ru' ? s.titleRu : s.titleEn;
+        const desc = state.lang === 'ru' ? s.descRu : standardsDescEn[idx];
+        return `
+          <div class="studio-card p-5 sm:p-6">
+            <div class="text-xs font-bold text-zinc-500">${s.num}</div>
+            <h3 class="text-sm sm:text-base font-bold mt-2 text-white">${title}</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCalculatorControls() {
+      const srvContainer = document.getElementById('calc-service-options');
+      srvContainer.innerHTML = calcServicesList.map(s => {
+        const active = s.id === state.calcService;
+        const title = state.lang === 'ru' ? s.titleRu : s.titleEn;
+        const sub = state.lang === 'ru' ? s.subRu : s.subEn;
+        const cls = active
+          ? 'calc-srv-btn text-left p-4 rounded-2xl border border-white bg-white/15 transition'
+          : 'calc-srv-btn text-left p-4 rounded-2xl border border-white/15 bg-black/40 hover:border-white/40 transition';
+        return `
+          <button type="button" data-service="${s.id}" class="${cls}">
+            <div class="font-semibold text-xs sm:text-sm text-white">${title}</div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 mt-1">${sub}</div>
+          </button>
+        `;
+      }).join('');
+
+      srvContainer.querySelectorAll('.calc-srv-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.calcService = btn.getAttribute('data-service');
+          renderCalculatorControls();
+          updateCalculatorEstimate();
+        });
+      });
+
+      const fmtSelect = document.getElementById('calc-format-select');
+      fmtSelect.innerHTML = formatOptions[state.lang].map(opt =>
+        `<option value="${opt.value}" ${opt.value === state.calcFormat ? 'selected' : ''}>${opt.label}</option>`
+      ).join('');
+
+      const urgSelect = document.getElementById('calc-urgency-select');
+      urgSelect.innerHTML = urgencyOptions[state.lang].map(opt =>
+        `<option value="${opt.value}" ${opt.value === state.calcUrgency ? 'selected' : ''}>${opt.label}</option>`
+      ).join('');
+    }
+
+    function updateCalculatorEstimate() {
+      const baseRub = { pilot: 18000, retainer: 50000, pipeline: 65000, sync: 25000 };
+      const baseUsd = { pilot: 500, retainer: 1500, pipeline: 1800, sync: 450 };
+
+      const srvNamesRu = {
+        pilot: 'Пилотный AI-ролик (1 шт.)',
+        retainer: 'Абонемент (4 AI-ролика/мес)',
+        pipeline: 'Серия AI-роликов (5–8 шт.)',
+        sync: 'TouchDesigner визуал / Саундтрек'
+      };
+      const srvNamesEn = {
+        pilot: 'Pilot AI Video (Single Asset)',
+        retainer: 'Monthly Retainer (4 AI Videos/mo)',
+        pipeline: 'AI Video Suite (5–8 Videos)',
+        sync: 'TouchDesigner Visual / Custom Score'
+      };
+
+      const base = state.lang === 'ru' ? baseRub[state.calcService] : baseUsd[state.calcService];
+      const volumeMult = 1 + (state.calcScale - 1) * 0.85;
+      const formatMult = state.calcFormat === 'dual' ? 1.2 : state.calcFormat === 'source' ? 1.35 : 1.0;
+      const urgencyMult = state.calcUrgency === 'express' ? 1.3 : 1.0;
+
+      const rawTotal = Math.round((base * volumeMult * formatMult * urgencyMult) / 50) * 50;
+      const prepay = Math.round(rawTotal * 0.5);
+
+      const formattedTotal = state.lang === 'ru'
+        ? `${rawTotal.toLocaleString('ru-RU')} ₽`
+        : `$${rawTotal.toLocaleString('en-US')}`;
+      const formattedPrepay = state.lang === 'ru'
+        ? `${prepay.toLocaleString('ru-RU')} ₽`
+        : `$${prepay.toLocaleString('en-US')}`;
+
+      document.getElementById('calc-scale-readout').textContent = state.lang === 'ru'
+        ? `${state.calcScale} ед.`
+        : `${state.calcScale}x`;
+
+      const timelineText = state.calcUrgency === 'express'
+        ? (state.lang === 'ru' ? 'Приоритет' : 'Priority Rush')
+        : state.calcService === 'pipeline'
+          ? (state.lang === 'ru' ? '7–12 дней' : '7–12 days')
+          : (state.lang === 'ru' ? '3–5 дней' : '3–5 days');
+
+      document.getElementById('calc-timeline-badge').textContent = timelineText;
+      document.getElementById('calc-total-price').textContent = formattedTotal;
+      document.getElementById('calc-prepay-note').textContent = state.lang === 'ru'
+        ? `Предоплата 50% (${formattedPrepay}) • 2 раунда правок включены`
+        : `50% deposit to start (${formattedPrepay}) • 2 revision rounds included`;
+
+      const srvLabel = state.lang === 'ru' ? srvNamesRu[state.calcService] : srvNamesEn[state.calcService];
+      const fmtObj = formatOptions[state.lang].find(o => o.value === state.calcFormat);
+      const urgObj = urgencyOptions[state.lang].find(o => o.value === state.calcUrgency);
+      const noteText = state.calcNote.trim() || (state.lang === 'ru' ? 'Обсудим в диалоге' : 'To be discussed in chat');
+
+      const brief = state.lang === 'ru'
+        ? `SLDKV.CO — Заявка на AI-ролик (@sldkvprod)\n• Формат: ${srvLabel}\n• Количество: ${state.calcScale} ед.\n• Кадр: ${fmtObj ? fmtObj.label : ''}\n• Сроки: ${urgObj ? urgObj.label : ''}\n• Задача: ${noteText}\n• Ориентир по бюджету: ${formattedTotal} (предоплата 50%: ${formattedPrepay})`
+        : `SLDKV.CO — AI Video Inquiry (@sldkvprod)\n• Format: ${srvLabel}\n• Quantity: ${state.calcScale} unit(s)\n• Delivery: ${fmtObj ? fmtObj.label : ''}\n• Schedule: ${urgObj ? urgObj.label : ''}\n• Context: ${noteText}\n• Estimated Budget: ${formattedTotal} (50% deposit: ${formattedPrepay})`;
+
+      document.getElementById('calc-brief-preview').textContent = brief;
+
+      const tgBtn = document.getElementById('btn-telegram-direct');
+      if (tgBtn) {
+        tgBtn.href = `https://t.me/sldkvprod?text=${encodeURIComponent(brief)}`;
+      }
+    }
+
+    function initGenerativeCanvas() {
+      const canvas = document.getElementById('td-hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let mx = 0.5;
+      let my = 0.5;
+      let t = 0;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = canvas.width = rect.width;
+        height = canvas.height = rect.height;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mx = (e.clientX - rect.left) / Math.max(1, rect.width);
+        my = (e.clientY - rect.top) / Math.max(1, rect.height);
+      });
+
+      const orbits = Array.from({ length: 58 }, (_, i) => ({
+        radius: 55 + i * 6.8,
+        speed: (0.002 + (i % 6) * 0.00085) * (i % 2 === 0 ? 1 : -1),
+        angle: i * 0.45,
+        arcLen: 0.55 + (i % 4) * 0.28,
+        tilt: 0.35 + (i % 4) * 0.11,
+        color: i % 5 === 0 ? 'rgba(255, 210, 150, 0.78)' : i % 3 === 0 ? 'rgba(185, 225, 255, 0.72)' : 'rgba(255, 255, 255, 0.65)',
+        width: i % 6 === 0 ? 2.0 : 1.1
+      }));
+
+      function renderLoop() {
+        t += 0.011;
+        ctx.fillStyle = 'rgba(8, 8, 12, 0.20)';
+        ctx.fillRect(0, 0, width, height);
+
+        const cx = width * (0.5 + (mx - 0.5) * 0.06);
+        const cy = height * (0.52 + (my - 0.5) * 0.05);
+
+        const g = ctx.createRadialGradient(cx, cy, 12, cx, cy, Math.min(width, height) * 0.48);
+        g.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+        g.addColorStop(0.38, 'rgba(190, 215, 255, 0.14)');
+        g.addColorStop(0.75, 'rgba(120, 140, 180, 0.05)');
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+
+        orbits.forEach((o, idx) => {
+          o.angle += o.speed;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(Math.sin(t * 0.35 + idx * 0.1) * 0.25);
+          ctx.scale(1, o.tilt);
+          ctx.beginPath();
+          ctx.arc(0, 0, o.radius, o.angle, o.angle + o.arcLen);
+          ctx.strokeStyle = o.color;
+          ctx.lineWidth = o.width;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(renderLoop);
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    function switchReel(mode) {
+      const videoEl = document.getElementById('hero-bg-video');
+      const sourceEl = document.getElementById('hero-video-src');
+      const canvasEl = document.getElementById('td-hero-canvas');
+
+      document.querySelectorAll('.reel-btn').forEach(btn => {
+        if (btn.getAttribute('data-reel') === mode) {
+          btn.className = 'reel-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-medium bg-white text-black transition';
+        } else {
+          btn.className = 'reel-btn px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-medium text-zinc-200 hover:text-white transition';
+        }
+      });
+
+      if (mode === 'orbital') {
+        videoEl.classList.add('hidden');
+        videoEl.pause();
+        canvasEl.style.opacity = '0.95';
+      } else if (mode === 'seq1') {
+        sourceEl.src = 'Sequence 01.mp4';
+        videoEl.load();
+        videoEl.classList.remove('hidden');
+        canvasEl.style.opacity = '0.18';
+        videoEl.play().catch(() => {});
+      } else if (mode === 'seq2') {
+        sourceEl.src = 'Sequence 01_1.mp4';
+        videoEl.load();
+        videoEl.classList.remove('hidden');
+        canvasEl.style.opacity = '0.18';
+        videoEl.play().catch(() => {});
+      }
+    }
+
+    function copyTextToClipboard(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initGenerativeCanvas();
+      renderPage();
+
+      const videoEl = document.getElementById('hero-bg-video');
+      const sourceEl = document.getElementById('hero-video-src');
+      const canvasEl = document.getElementById('td-hero-canvas');
+      sourceEl.src = 'Sequence 01.mp4';
+      videoEl.addEventListener('loadeddata', () => {
+        videoEl.classList.remove('hidden');
+        canvasEl.style.opacity = '0.18';
+        videoEl.play().catch(() => {});
+      }, { once: true });
+
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        state.lang = state.lang === 'ru' ? 'en' : 'ru';
+        renderPage();
+      });
+
+      document.getElementById('price-cur-ru').addEventListener('click', () => {
+        state.lang = 'ru';
+        renderPage();
+      });
+
+      document.getElementById('price-cur-en').addEventListener('click', () => {
+        state.lang = 'en';
+        renderPage();
+      });
+
+      document.getElementById('brand-logo-btn').addEventListener('click', () => switchView('home'));
+      document.getElementById('nav-about-btn').addEventListener('click', () => { window.location.href = 'about.html'; });
+      document.getElementById('footer-about-link').addEventListener('click', () => { window.location.href = 'about.html'; });
+      document.getElementById('btn-about-back').addEventListener('click', () => switchView('home'));
+
+      document.getElementById('nav-portfolio-btn').addEventListener('click', () => { window.location.href = 'portfolio.html'; });
+      document.getElementById('hero-white-port-btn').addEventListener('click', () => { window.location.href = 'portfolio.html'; });
+      document.getElementById('footer-portfolio-link').addEventListener('click', () => { window.location.href = 'portfolio.html'; });
+      document.getElementById('about-go-port').addEventListener('click', () => switchView('portfolio'));
+      document.getElementById('btn-back-to-home').addEventListener('click', () => switchView('home'));
+
+      document.getElementById('about-go-price').addEventListener('click', () => {
+        switchView('home');
+        setTimeout(() => {
+          const p = document.getElementById('pricing');
+          if (p) p.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      });
+
+      document.querySelectorAll('.pcat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.portCat = btn.getAttribute('data-pcat');
+          renderPortfolioSection();
+        });
+      });
+
+      document.querySelectorAll('.reel-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchReel(btn.getAttribute('data-reel'));
+        });
+      });
+
+      document.getElementById('calc-scale-slider').addEventListener('input', (e) => {
+        state.calcScale = parseInt(e.target.value, 10) || 1;
+        updateCalculatorEstimate();
+      });
+
+      document.getElementById('calc-format-select').addEventListener('change', (e) => {
+        state.calcFormat = e.target.value;
+        updateCalculatorEstimate();
+      });
+
+      document.getElementById('calc-urgency-select').addEventListener('change', (e) => {
+        state.calcUrgency = e.target.value;
+        updateCalculatorEstimate();
+      });
+
+      document.getElementById('calc-client-note').addEventListener('input', (e) => {
+        state.calcNote = e.target.value;
+        updateCalculatorEstimate();
+      });
+
+      document.getElementById('btn-copy-brief').addEventListener('click', () => {
+        const text = document.getElementById('calc-brief-preview').textContent;
+        copyTextToClipboard(text, uiText[state.lang].toast_copied);
+      });
+
+      document.getElementById('btn-telegram-direct').addEventListener('click', () => {
+        const text = document.getElementById('calc-brief-preview').textContent;
+        copyTextToClipboard(text, uiText[state.lang].toast_copied);
+      });
+    });
+  </script>
+</body>
+</html>
