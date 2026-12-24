@@ -1,43 +1,29 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SLDKV.CO — Фотоархив / Контакт-лист</title>
-  <meta name="description" content="Фотопортфолио SLDKV.CO: свадьбы, арт и лайфстайл, концерты, события, клубный, социальный и деловой репортаж." />
+  <title>Фото — SLDKV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f3ef;
-      --surface: #eceae4;
-      --card: #f8f7f4;
-      --mat: #e7e5de;
-      --ink: #141413;
-      --muted: #686660;
-      --line: rgba(20, 20, 19, 0.14);
-      --line-strong: rgba(20, 20, 19, 0.34);
-      --accent: #141413;
-      --accent-ink: #f4f3ef;
-      --danger: #b83b2a;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
-      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg: #0b0b0b;
+      --ink: #f2f2f0;
+      --muted: rgba(242, 242, 240, 0.48);
+      --line: rgba(242, 242, 240, 0.12);
+      --bar: rgba(11, 11, 11, 0.86);
+      --shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     }
 
-    [data-theme="dark"] {
-      --bg: #0e0e0d;
-      --surface: #161614;
-      --card: #131312;
-      --mat: #1a1a18;
-      --ink: #f1efe9;
-      --muted: #8f8d86;
-      --line: rgba(241, 239, 233, 0.13);
-      --line-strong: rgba(241, 239, 233, 0.34);
-      --accent: #f1efe9;
-      --accent-ink: #0e0e0d;
-      --shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    [data-theme="light"] {
+      --bg: #f6f6f4;
+      --ink: #121212;
+      --muted: rgba(18, 18, 18, 0.48);
+      --line: rgba(18, 18, 18, 0.12);
+      --bar: rgba(246, 246, 244, 0.88);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
     }
 
     * {
@@ -53,9 +39,9 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--sans);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.45;
+      overflow-x: clip;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
@@ -68,395 +54,23 @@
       font: inherit;
       color: inherit;
       background: none;
-      border: none;
+      border: 0;
       cursor: pointer;
     }
 
-    /* TOP BAR */
-    .topbar {
+    /* НАВИГАЦИЯ */
+    .nav {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--bar);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
 
-    .topbar-inner {
-      max-width: 1520px;
-      margin: 0 auto;
+    .nav-inner {
       padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .back-link {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 6px 10px;
-      border: 1px solid var(--line);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .back-link:hover {
-      border-color: var(--line-strong);
-      background: var(--surface);
-    }
-
-    .brand-title {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .brand-title strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .tool-btn {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 7px 11px;
-      border: 1px solid var(--line);
-      transition: all 0.18s ease;
-    }
-
-    .tool-btn:hover {
-      border-color: var(--line-strong);
-      background: var(--surface);
-    }
-
-    .tool-btn.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
-    .tool-btn.primary:hover {
-      opacity: 0.88;
-    }
-
-    /* HEADER / SHEET META */
-    .sheet-header {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 36px 24px 24px;
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px;
-      align-items: end;
-    }
-
-    .kicker {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: clamp(28px, 4vw, 48px);
-      font-weight: 500;
-      letter-spacing: -0.03em;
-      line-height: 1.06;
-    }
-
-    .sheet-desc {
-      margin-top: 14px;
-      max-width: 60ch;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .meta-table {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 11px;
-    }
-
-    .meta-cell {
-      padding: 10px 12px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .meta-label {
-      display: block;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-size: 10px;
-      margin-bottom: 3px;
-    }
-
-    .meta-value {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    /* FILTER BAR */
-    .controls {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .filters {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 7px 12px;
-      border: 1px solid var(--line);
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.18s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-
-    .filter-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
-    .filter-count {
-      opacity: 0.72;
-      font-size: 10px;
-    }
-
-    .view-switch {
-      display: inline-flex;
-      border: 1px solid var(--line);
-    }
-
-    .view-btn {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 7px 11px;
-      color: var(--muted);
-      transition: all 0.18s ease;
-    }
-
-    .view-btn + .view-btn {
-      border-left: 1px solid var(--line);
-    }
-
-    .view-btn.active {
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    /* CONTACT SHEET GRID (DEFAULT) */
-    .main {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .gallery.layout-flow {
-      display: block;
-      column-count: 3;
-      column-gap: 18px;
-    }
-
-    .frame-card {
-      border: 1px solid var(--line);
-      background: var(--card);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-      break-inside: avoid;
-    }
-
-    .gallery.layout-flow .frame-card {
-      margin-bottom: 18px;
-    }
-
-    .frame-card:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-2px);
-    }
-
-    .frame-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .frame-num {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .frame-stage {
-      position: relative;
-      background: var(--mat);
-      aspect-ratio: 4 / 3;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .gallery.layout-flow .frame-stage {
-      aspect-ratio: auto;
-      padding: 0;
-      background: transparent;
-    }
-
-    .frame-stage img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      display: block;
-      object-fit: contain;
-      transition: transform 0.35s ease;
-    }
-
-    .gallery.layout-flow .frame-stage img {
-      width: 100%;
-      max-height: none;
-    }
-
-    .frame-card:hover .frame-stage img {
-      transform: scale(1.018);
-    }
-
-    .frame-missing {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px 12px;
-      gap: 6px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      min-height: 180px;
-    }
-
-    .frame-missing code {
-      color: var(--danger);
-      font-size: 10px;
-      word-break: break-all;
-    }
-
-    .frame-stage.is-missing img {
-      display: none;
-    }
-
-    .frame-stage.is-missing .frame-missing {
-      display: flex;
-    }
-
-    .frame-foot {
-      padding: 9px 10px 10px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .frame-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .frame-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .frame-file {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* FOOTER */
-    .footer {
-      max-width: 1520px;
-      margin: 40px auto 0;
-      padding: 28px 24px 48px;
-      border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -464,35 +78,190 @@
       flex-wrap: wrap;
     }
 
-    .footer-note {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
     }
 
-    .footer-note strong {
+    .nav-link {
+      color: var(--muted);
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.accent {
+      color: var(--ink);
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 2px 0;
+      position: relative;
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
       color: var(--ink);
       font-weight: 500;
     }
 
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .filter-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1px;
+      background: var(--ink);
     }
 
-    /* LIGHTBOX */
+    .theme-btn {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 15px;
+      transition: color 0.18s ease, transform 0.25s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--ink);
+      transform: rotate(180deg);
+    }
+
+    /* БЕСШОВНЫЙ КОЛЛАЖ */
+    .collage {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      gap: 0;
+    }
+
+    .collage-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      z-index: 1;
+      outline: none;
+    }
+
+    .tile-inner {
+      display: block;
+      width: 100%;
+      background: var(--bg);
+      transform: scale(1);
+      opacity: 1;
+      transform-origin: center center;
+      transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s ease,
+        box-shadow 0.42s ease;
+      will-change: transform, opacity;
+    }
+
+    .tile img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .tile img.loaded {
+      opacity: 1;
+    }
+
+    /* Крайние колонки растут чуть внутрь, чтобы не резаться краем экрана */
+    .collage.multi-col .collage-col:first-child .tile-inner {
+      transform-origin: left center;
+    }
+
+    .collage.multi-col .collage-col:last-child .tile-inner {
+      transform-origin: right center;
+    }
+
+    /* Ховер-эффект только для устройств с курсором */
+    @media (hover: hover) and (pointer: fine) {
+      .collage:has(.tile:hover) .tile-inner {
+        transform: scale(0.935);
+        opacity: 0.58;
+      }
+
+      .collage:has(.tile:hover) .tile:hover {
+        z-index: 25;
+      }
+
+      .collage:has(.tile:hover) .tile:hover .tile-inner {
+        transform: scale(1.075);
+        opacity: 1;
+        box-shadow: var(--shadow);
+      }
+    }
+
+    .tile:focus-visible .tile-inner {
+      outline: 2px solid var(--ink);
+      outline-offset: -2px;
+    }
+
+    /* НИЗ */
+    .footer {
+      padding: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ПРОСМОТР НА ВЕСЬ ЭКРАН */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(10, 10, 9, 0.94);
-      color: #f4f3ef;
+      background: rgba(8, 8, 8, 0.96);
+      color: #f2f2f0;
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      padding: 18px 24px 22px;
+      padding: 18px 24px 24px;
     }
 
     .lightbox.open {
@@ -503,416 +272,341 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .lb-counter {
-      color: rgba(244, 243, 239, 0.72);
+      font-size: 13px;
+      color: rgba(242, 242, 240, 0.6);
     }
 
     .lb-close {
-      padding: 7px 12px;
-      border: 1px solid rgba(244, 243, 239, 0.25);
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      line-height: 1;
+      color: rgba(242, 242, 240, 0.78);
+      transition: color 0.18s ease;
     }
 
     .lb-close:hover {
-      background: rgba(244, 243, 239, 0.12);
+      color: #ffffff;
     }
 
-    .lb-body {
+    .lb-stage {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 52px minmax(0, 1fr) 52px;
+      grid-template-columns: 56px minmax(0, 1fr) 56px;
       align-items: center;
       gap: 12px;
-      margin: 14px 0;
     }
 
-    .lb-nav {
-      height: 52px;
-      width: 52px;
-      border: 1px solid rgba(244, 243, 239, 0.2);
+    .lb-arrow {
+      width: 48px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--mono);
-      font-size: 18px;
-      transition: background 0.18s ease;
+      font-size: 22px;
+      color: rgba(242, 242, 240, 0.65);
+      transition: color 0.18s ease, transform 0.18s ease;
     }
 
-    .lb-nav:hover {
-      background: rgba(244, 243, 239, 0.12);
+    .lb-arrow:hover {
+      color: #ffffff;
     }
 
     .lb-media {
-      height: 100%;
       width: 100%;
+      height: 100%;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 0;
     }
 
     .lb-media img {
       max-width: 100%;
-      max-height: calc(100vh - 170px);
+      max-height: calc(100vh - 110px);
       width: auto;
       height: auto;
       object-fit: contain;
-      box-shadow: var(--shadow);
+      display: block;
     }
 
-    .lb-bottom {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      border-top: 1px solid rgba(244, 243, 239, 0.16);
-      padding-top: 12px;
-    }
-
-    .lb-caption {
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .lb-details {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: rgba(244, 243, 239, 0.65);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    @media (max-width: 1180px) {
-      .gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    @media (max-width: 900px) {
+      .nav-inner {
+        padding: 12px 16px;
+        gap: 12px;
       }
-      .gallery.layout-flow {
-        column-count: 2;
+      .filters {
+        order: 3;
+        width: 100%;
+        gap: 14px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+        scrollbar-width: none;
       }
-      .sheet-header {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 780px) {
-      .topbar-inner,
-      .sheet-header,
-      .controls,
-      .main,
-      .footer {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-      .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .frame-stage {
-        padding: 8px;
-      }
-      .lb-body {
-        grid-template-columns: 1fr;
-      }
-      .lb-nav {
+      .filters::-webkit-scrollbar {
         display: none;
       }
-    }
-
-    @media (max-width: 480px) {
-      .gallery,
-      .gallery.layout-flow {
+      .footer {
+        padding: 20px 16px;
+      }
+      .lb-stage {
         grid-template-columns: 1fr;
-        column-count: 1;
+      }
+      .lb-arrow {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-group">
-        <a class="back-link" href="index.html">← На главную</a>
-        <div class="brand-title"><strong>SLDKV.CO</strong> / Архив фотографии</div>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a class="nav-link" href="index.html">← Главная</a>
       </div>
-      <div class="top-actions">
-        <button class="tool-btn" id="themeToggle" type="button" aria-label="Переключить тему">Тёмный стол</button>
-        <a class="tool-btn primary" href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer">Telegram @sldkvprod</a>
+
+      <nav class="filters" id="filters" aria-label="Жанры"></nav>
+
+      <div class="nav-right">
+        <button class="theme-btn" id="themeToggle" type="button" title="Сменить фон" aria-label="Сменить фон">◐</button>
+        <a class="nav-link accent" href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer">@sldkvprod</a>
       </div>
     </div>
   </header>
 
-  <section class="sheet-header">
-    <div>
-      <div class="kicker">Contact Sheet · Archive Index 01—40</div>
-      <h1>Фотопортфолио и репортажи</h1>
-      <p class="sheet-desc">
-        Отобранный архив съёмок в разных форматах: свадьбы и камерные церемонии, арт- и лайфстайл-портреты, сцена и концерты, ночная жизнь, социальные и официальные репортажи. Все кадры показаны в оригинальных пропорциях без обрезки.
-      </p>
-    </div>
-
-    <div class="meta-table" aria-label="Параметры архива">
-      <div class="meta-cell">
-        <span class="meta-label">Кадров в архиве</span>
-        <span class="meta-value" id="metaTotal">40 кадров</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Активная выборка</span>
-        <span class="meta-value" id="metaActive">Избранное (18)</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Направления</span>
-        <span class="meta-value">5 жанров</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Запись на съёмку</span>
-        <span class="meta-value"><a href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer">@sldkvprod ↗</a></span>
-      </div>
-    </div>
-  </section>
-
-  <nav class="controls" aria-label="Фильтры по жанрам">
-    <div class="filters" id="filterBar"></div>
-    <div class="view-switch" role="group" aria-label="Режим просмотра">
-      <button class="view-btn active" type="button" data-layout="sheet">Лист</button>
-      <button class="view-btn" type="button" data-layout="flow">Полотно</button>
-    </div>
-  </nav>
-
-  <main class="main">
-    <div class="gallery" id="gallery" aria-live="polite"></div>
+  <main>
+    <div class="collage" id="collage"></div>
   </main>
 
   <footer class="footer">
-    <div class="footer-note">
-      <strong>SLDKV.CO · Photo Archive</strong> — 40 отобранных кадров. Нажмите на любой снимок для просмотра в полном размере.
-    </div>
-    <div class="footer-links">
-      <a class="tool-btn" href="index.html">Главная</a>
-      <a class="tool-btn" href="portfolio.html">Видео и проекты</a>
-      <a class="tool-btn primary" href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
-    </div>
+    <span>SLDKV</span>
+    <a href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer">Telegram: @sldkvprod</a>
   </footer>
 
-  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
     <div class="lb-top">
-      <div class="lb-counter" id="lbCounter">01 / 18</div>
-      <button class="lb-close" id="lbClose" type="button">Закрыть [ESC]</button>
+      <span id="lbCounter"></span>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Закрыть">×</button>
     </div>
-
-    <div class="lb-body">
-      <button class="lb-nav" id="lbPrev" type="button" aria-label="Предыдущий кадр">←</button>
-      <div class="lb-media">
-        <img id="lbImage" src="" alt="" />
+    <div class="lb-stage">
+      <button class="lb-arrow" id="lbPrev" type="button" aria-label="Предыдущее фото">←</button>
+      <div class="lb-media" id="lbMedia">
+        <img id="lbImg" src="" alt="" />
       </div>
-      <button class="lb-nav" id="lbNext" type="button" aria-label="Следующий кадр">→</button>
+      <button class="lb-arrow" id="lbNext" type="button" aria-label="Следующее фото">→</button>
     </div>
-
-    <div class="lb-bottom">
-      <div class="lb-caption" id="lbCaption"></div>
-      <div class="lb-details" id="lbDetails"></div>
-    </div>
+    <div></div>
   </div>
 
   <script>
-    // Папка с фотографиями относительно photo.html
     const PHOTO_DIR = "photos/";
 
     const CATEGORIES = [
       { id: "featured", label: "Избранное" },
       { id: "all", label: "Все" },
       { id: "weddings", label: "Свадьбы" },
-      { id: "editorial", label: "Арт и лайфстайл" },
+      { id: "editorial", label: "Портреты" },
       { id: "nightlife", label: "Тусовки" },
-      { id: "events", label: "Сцена и события" },
+      { id: "events", label: "События" },
       { id: "reportage", label: "Репортаж" }
     ];
 
-    const CATEGORY_LABELS = {
-      weddings: "Свадьбы",
-      editorial: "Арт / Лайфстайл",
-      nightlife: "Тусовки",
-      events: "Сцена / События",
-      reportage: "Репортаж"
-    };
-
-    // Ровно 40 отобранных кадров (18 с пометкой featured: true для стартовой витрины)
+    // w = ширина/высота для ровного распределения колонок без обрезки самих фото
     const PHOTOS = [
-      // — ИЗБРАННЫЕ (18) —
-      { file: "DSC09580.jpg", cat: "editorial", ratio: "16:9", title: "Монохромный портрет в контровом свете", featured: true },
-      { file: "16.jpeg", cat: "weddings", ratio: "9:16", title: "Утро невесты, светлая серия", featured: true },
-      { file: "DSC04803.jpg", cat: "events", ratio: "5:4", title: "Музыкант за клавишами, мягкий свет", featured: true },
-      { file: "IMG_2460.jpg", cat: "editorial", ratio: "4:5", title: "Закатный портрет с тенями листвы", featured: true },
-      { file: "DSC04062.jpg", cat: "nightlife", ratio: "16:9", title: "Пик танцпола, клубный репортаж", featured: true },
-      { file: "DSC09092.jpg", cat: "weddings", ratio: "5:4", title: "Церемония со свечами, ч/б", featured: true },
-      { file: "DSC01828.jpg", cat: "editorial", ratio: "2:3", title: "Всадник на дыбах, уличный экшн", featured: true },
-      { file: "DSC01493.jpg", cat: "reportage", ratio: "16:9", title: "Официальный визит, аэропорт", featured: true },
-      { file: "DSC09515.jpg", cat: "editorial", ratio: "4:5", title: "Арт-портрет на длинной выдержке", featured: true },
-      { file: "DSC04977.jpg", cat: "events", ratio: "16:9", title: "Детский сценический номер со светом", featured: true },
-      { file: "DSC00293.jpg", cat: "weddings", ratio: "16:9", title: "Силуэт пары в дыму, ч/б", featured: true },
-      { file: "IMG_5772.jpg", cat: "editorial", ratio: "4:5", title: "Ночная стрит-съёмка со вспышкой", featured: true },
-      { file: "DSC08980.jpg", cat: "reportage", ratio: "3:2", title: "Волонтёрская акция, социальный репортаж", featured: true },
-      { file: "DSC04839.jpg", cat: "events", ratio: "4:5", title: "Вокалистка на сцене, тёплое боке", featured: true },
-      { file: "DSC03883.jpg", cat: "nightlife", ratio: "3:2", title: "Портрет гостей на вечеринке", featured: true },
-      { file: "DSC09110.jpg", cat: "weddings", ratio: "9:16", title: "Живой момент после росписи, ч/б", featured: true },
-      { file: "DSC00411.jpg", cat: "events", ratio: "9:16", title: "Ведущий в контровом свете, ч/б", featured: true },
-      { file: "DSC09687.jpg", cat: "weddings", ratio: "16:9", title: "Свадебные детали и очаг", featured: true },
+      // Избранное (18)
+      { file: "DSC09580.jpg", cat: "editorial", r: 1.78, featured: true },
+      { file: "16.jpg",       cat: "weddings",  r: 0.56, featured: true },
+      { file: "DSC04803.jpg", cat: "events",    r: 1.25, featured: true },
+      { file: "IMG_2460.jpg", cat: "editorial", r: 0.80, featured: true },
+      { file: "DSC04062.jpg", cat: "nightlife", r: 1.78, featured: true },
+      { file: "DSC09092.jpg", cat: "weddings",  r: 1.25, featured: true },
+      { file: "DSC01828.jpg", cat: "editorial", r: 0.67, featured: true },
+      { file: "DSC01493.jpg", cat: "reportage", r: 1.78, featured: true },
+      { file: "DSC09515.jpg", cat: "editorial", r: 0.80, featured: true },
+      { file: "DSC04977.jpg", cat: "events",    r: 1.78, featured: true },
+      { file: "DSC00293.jpg", cat: "weddings",  r: 1.78, featured: true },
+      { file: "IMG_5772.jpg", cat: "editorial", r: 0.80, featured: true },
+      { file: "DSC08980.jpg", cat: "reportage", r: 1.50, featured: true },
+      { file: "DSC04839.jpg", cat: "events",    r: 0.80, featured: true },
+      { file: "DSC03883.jpg", cat: "nightlife", r: 1.50, featured: true },
+      { file: "DSC09110.jpg", cat: "weddings",  r: 0.56, featured: true },
+      { file: "DSC00411.jpg", cat: "events",    r: 0.56, featured: true },
+      { file: "DSC09687.jpg", cat: "weddings",  r: 1.78, featured: true },
 
-      // — ОСТАЛЬНОЙ АРХИВ (22) —
-      { file: "38.jpeg", cat: "weddings", ratio: "9:16", title: "Свадебный портрет у арочного окна", featured: false },
-      { file: "DSC09156.jpg", cat: "weddings", ratio: "16:9", title: "Первый поцелуй на церемонии, ч/б", featured: false },
-      { file: "_DSC5339.jpg", cat: "editorial", ratio: "2:3", title: "Неформальный парный портрет в студии", featured: false },
-      { file: "DSC01463.jpg", cat: "reportage", ratio: "16:9", title: "Протокольная съёмка делегации", featured: false },
-      { file: "DSC04321.jpg", cat: "nightlife", ratio: "16:9", title: "Портрет в толпе, ночная съёмка", featured: false },
-      { file: "DSC07733.jpg", cat: "weddings", ratio: "2:3", title: "Выход пары по лестнице", featured: false },
-      { file: "IMG_2376.jpg", cat: "editorial", ratio: "4:5", title: "Портрет в сосновом лесу", featured: false },
-      { file: "DSC08933.jpg", cat: "reportage", ratio: "3:2", title: "Уличная акция помощи, репортаж", featured: false },
-      { file: "DSC00339.jpg", cat: "weddings", ratio: "16:9", title: "Вечерний танец гостей в дымке", featured: false },
-      { file: "DSC03645.jpg", cat: "nightlife", ratio: "16:9", title: "Компания на вечеринке, прямая вспышка", featured: false },
-      { file: "_DSC6020.jpg", cat: "events", ratio: "2:3", title: "Юбилейный торт со свечами-фонтанами", featured: false },
-      { file: "DSC09148.jpg", cat: "weddings", ratio: "16:9", title: "Момент росписи в ЗАГСе", featured: false },
-      { file: "IMG_5864.jpg", cat: "editorial", ratio: "9:16", title: "Вечернее отражение в витрине", featured: false },
-      { file: "DSC09158.jpg", cat: "weddings", ratio: "16:9", title: "Церемония в сценическом свете", featured: false },
-      { file: "DSC04050.jpg", cat: "nightlife", ratio: "16:9", title: "Движение танцпола на длинной выдержке", featured: false },
-      { file: "DSC01574.jpg", cat: "editorial", ratio: "9:16", title: "Уличный портрет с лошадью", featured: false },
-      { file: "DSC09262.jpg", cat: "weddings", ratio: "4:5", title: "Неформальный портрет пары с кольцами", featured: false },
-      { file: "IMG_5695.jpg", cat: "editorial", ratio: "5:4", title: "Синий час, движение на выдержке", featured: false },
-      { file: "DSC09297.jpg", cat: "weddings", ratio: "4:3", title: "Руки и кольца на букете", featured: false },
-      { file: "DSC04414.jpg", cat: "nightlife", ratio: "3:2", title: "Верхний ракурс танцпола со вспышкой", featured: false },
-      { file: "DSC09647.jpg", cat: "weddings", ratio: "16:9", title: "Выход молодожёнов к залу в лучах", featured: false },
-      { file: "DSC09800.jpg", cat: "weddings", ratio: "16:9", title: "Живая эмоция на банкете, ч/б", featured: false }
+      // Остальные (22)
+      { file: "38.jpg",       cat: "weddings",  r: 0.56, featured: false },
+      { file: "DSC09156.jpg", cat: "weddings",  r: 1.78, featured: false },
+      { file: "_DSC5339.jpg", cat: "editorial", r: 0.67, featured: false },
+      { file: "DSC01463.jpg", cat: "reportage", r: 1.78, featured: false },
+      { file: "DSC04321.jpg", cat: "nightlife", r: 1.78, featured: false },
+      { file: "DSC07733.jpg", cat: "weddings",  r: 0.67, featured: false },
+      { file: "IMG_2376.jpg", cat: "editorial", r: 0.80, featured: false },
+      { file: "DSC08933.jpg", cat: "reportage", r: 1.50, featured: false },
+      { file: "DSC00339.jpg", cat: "weddings",  r: 1.78, featured: false },
+      { file: "DSC03645.jpg", cat: "nightlife", r: 1.78, featured: false },
+      { file: "_DSC6020.jpg", cat: "events",    r: 0.67, featured: false },
+      { file: "DSC09148.jpg", cat: "weddings",  r: 1.78, featured: false },
+      { file: "IMG_5864.jpg", cat: "editorial", r: 0.56, featured: false },
+      { file: "DSC09158.jpg", cat: "weddings",  r: 1.78, featured: false },
+      { file: "DSC04050.jpg", cat: "nightlife", r: 1.78, featured: false },
+      { file: "DSC01574.jpg", cat: "editorial", r: 0.56, featured: false },
+      { file: "DSC09262.jpg", cat: "weddings",  r: 0.80, featured: false },
+      { file: "IMG_5695.jpg", cat: "editorial", r: 1.25, featured: false },
+      { file: "DSC09297.jpg", cat: "weddings",  r: 1.33, featured: false },
+      { file: "DSC04414.jpg", cat: "nightlife", r: 1.50, featured: false },
+      { file: "DSC09647.jpg", cat: "weddings",  r: 1.78, featured: false },
+      { file: "DSC09800.jpg", cat: "weddings",  r: 1.78, featured: false }
     ];
 
-    let activeCategory = "featured";
-    let activeLayout = "sheet";
+    let activeCat = "featured";
     let currentList = [];
-    let lightboxIndex = 0;
+    let currentCols = 0;
+    let lbIndex = 0;
 
-    const filterBar = document.getElementById("filterBar");
-    const gallery = document.getElementById("gallery");
-    const metaActive = document.getElementById("metaActive");
-    const metaTotal = document.getElementById("metaTotal");
+    const filtersEl = document.getElementById("filters");
+    const collageEl = document.getElementById("collage");
     const themeToggle = document.getElementById("themeToggle");
 
     const lightbox = document.getElementById("lightbox");
-    const lbImage = document.getElementById("lbImage");
+    const lbImg = document.getElementById("lbImg");
     const lbCounter = document.getElementById("lbCounter");
-    const lbCaption = document.getElementById("lbCaption");
-    const lbDetails = document.getElementById("lbDetails");
     const lbClose = document.getElementById("lbClose");
     const lbPrev = document.getElementById("lbPrev");
     const lbNext = document.getElementById("lbNext");
 
-    function pad(n) {
-      return String(n).padStart(2, "0");
+    function getColCount() {
+      const w = window.innerWidth;
+      if (w >= 1200) return 4;
+      if (w >= 760) return 3;
+      if (w >= 460) return 2;
+      return 1;
     }
 
-    function getFiltered(catId) {
-      if (catId === "all") return PHOTOS;
-      if (catId === "featured") return PHOTOS.filter(p => p.featured);
-      return PHOTOS.filter(p => p.cat === catId);
+    function getFiltered(cat) {
+      if (cat === "all") return PHOTOS;
+      if (cat === "featured") return PHOTOS.filter(p => p.featured);
+      return PHOTOS.filter(p => p.cat === cat);
+    }
+
+    function getCandidates(filename) {
+      const dot = filename.lastIndexOf(".");
+      const stem = dot > -1 ? filename.slice(0, dot) : filename;
+      const origExt = dot > -1 ? filename.slice(dot + 1) : "jpg";
+      const exts = [origExt, "jpg", "jpeg", "JPG", "JPEG"];
+      return [...new Set(exts)].map(ext => `${PHOTO_DIR}${stem}.${ext}`);
     }
 
     function renderFilters() {
-      filterBar.innerHTML = "";
+      filtersEl.innerHTML = "";
       CATEGORIES.forEach(cat => {
-        const count = getFiltered(cat.id).length;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "filter-btn" + (cat.id === activeCategory ? " active" : "");
-        btn.innerHTML = `<span>${cat.label}</span><span class="filter-count">${count}</span>`;
+        btn.className = "filter-btn" + (cat.id === activeCat ? " active" : "");
+        btn.textContent = cat.label;
         btn.addEventListener("click", () => {
-          activeCategory = cat.id;
+          if (activeCat === cat.id) return;
+          activeCat = cat.id;
           renderFilters();
-          renderGallery();
+          renderCollage(true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
         });
-        filterBar.appendChild(btn);
+        filtersEl.appendChild(btn);
       });
     }
 
-    function renderGallery() {
-      currentList = getFiltered(activeCategory);
-      const activeCatObj = CATEGORIES.find(c => c.id === activeCategory);
-      metaTotal.textContent = `${PHOTOS.length} кадров`;
-      metaActive.textContent = `${activeCatObj.label} (${currentList.length})`;
+    function renderCollage(force = false) {
+      const colCount = getColCount();
+      if (!force && colCount === currentCols) return;
+      currentCols = colCount;
 
-      gallery.className = "gallery" + (activeLayout === "flow" ? " layout-flow" : "");
-      gallery.innerHTML = "";
+      currentList = getFiltered(activeCat);
+      collageEl.innerHTML = "";
+      collageEl.classList.toggle("multi-col", colCount > 1);
+
+      const cols = [];
+      const heights = new Array(colCount).fill(0);
+
+      for (let i = 0; i < colCount; i++) {
+        const col = document.createElement("div");
+        col.className = "collage-col";
+        collageEl.appendChild(col);
+        cols.push(col);
+      }
 
       currentList.forEach((item, index) => {
-        const card = document.createElement("article");
-        card.className = "frame-card";
-        card.setAttribute("tabindex", "0");
-        card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `${item.title} — открыть полностью`);
+        // Кладём следующий кадр в самую короткую колонку
+        let target = 0;
+        for (let i = 1; i < colCount; i++) {
+          if (heights[i] < heights[target]) target = i;
+        }
+        heights[target] += 1 / (item.r || 1);
 
-        const src = PHOTO_DIR + item.file;
-        const catLabel = CATEGORY_LABELS[item.cat] || item.cat;
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "tile";
+        tile.setAttribute("aria-label", `Фото ${index + 1}`);
 
-        card.innerHTML = `
-          <div class="frame-head">
-            <span class="frame-num">№ ${pad(index + 1)}</span>
-            <span>${catLabel}</span>
-            <span>${item.ratio}</span>
-          </div>
-          <div class="frame-stage">
-            <img src="${src}" alt="${item.title}" loading="lazy" decoding="async" />
-            <div class="frame-missing">
-              <span>Файл не найден</span>
-              <code>${src}</code>
-            </div>
-          </div>
-          <div class="frame-foot">
-            <div class="frame-title">${item.title}</div>
-            <div class="frame-meta">
-              <span class="frame-file">${item.file}</span>
-              <span>${item.featured ? "★ TOP" : "ARCHIVE"}</span>
-            </div>
-          </div>
-        `;
+        const inner = document.createElement("span");
+        inner.className = "tile-inner";
 
-        const img = card.querySelector("img");
-        const stage = card.querySelector(".frame-stage");
-        img.addEventListener("error", () => stage.classList.add("is-missing"));
+        const img = document.createElement("img");
+        img.alt = "";
+        img.decoding = "async";
+        img.loading = index < 6 ? "eager" : "lazy";
 
-        const open = () => openLightbox(index);
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            open();
+        const candidates = item._resolvedSrc ? [item._resolvedSrc] : getCandidates(item.file);
+        let attempt = 0;
+
+        img.addEventListener("load", () => {
+          item._resolvedSrc = img.currentSrc || img.src;
+          item._missing = false;
+          img.classList.add("loaded");
+        });
+
+        img.addEventListener("error", () => {
+          attempt++;
+          if (attempt < candidates.length) {
+            img.src = candidates[attempt];
+          } else {
+            item._missing = true;
+            tile.remove();
           }
         });
 
-        gallery.appendChild(card);
+        img.src = candidates[0];
+
+        inner.appendChild(img);
+        tile.appendChild(inner);
+        tile.addEventListener("click", () => openLightbox(item));
+
+        cols[target].appendChild(tile);
       });
     }
 
-    function updateLightbox() {
-      const item = currentList[lightboxIndex];
-      if (!item) return;
-      lbImage.src = PHOTO_DIR + item.file;
-      lbImage.alt = item.title;
-      lbCounter.textContent = `${pad(lightboxIndex + 1)} / ${pad(currentList.length)}`;
-      lbCaption.textContent = item.title;
-      lbDetails.textContent = `${CATEGORY_LABELS[item.cat]} · ${item.ratio} · ${item.file}`;
+    function getAvailableList() {
+      return currentList.filter(p => !p._missing);
     }
 
-    function openLightbox(index) {
-      lightboxIndex = index;
+    function updateLightbox() {
+      const list = getAvailableList();
+      if (!list.length) return closeLightbox();
+      lbIndex = (lbIndex + list.length) % list.length;
+      const item = list[lbIndex];
+      lbImg.src = item._resolvedSrc || `${PHOTO_DIR}${item.file}`;
+      lbCounter.textContent = `${lbIndex + 1} / ${list.length}`;
+    }
+
+    function openLightbox(item) {
+      const list = getAvailableList();
+      const idx = list.indexOf(item);
+      if (idx === -1) return;
+      lbIndex = idx;
       updateLightbox();
       lightbox.classList.add("open");
       document.body.style.overflow = "hidden";
@@ -924,7 +618,7 @@
     }
 
     function stepLightbox(dir) {
-      lightboxIndex = (lightboxIndex + dir + currentList.length) % currentList.length;
+      lbIndex += dir;
       updateLightbox();
     }
 
@@ -933,7 +627,7 @@
     lbNext.addEventListener("click", () => stepLightbox(1));
 
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox || e.target.classList.contains("lb-media")) {
+      if (e.target === lightbox || e.target.id === "lbMedia") {
         closeLightbox();
       }
     });
@@ -945,7 +639,6 @@
       if (e.key === "ArrowRight") stepLightbox(1);
     });
 
-    // Свайпы на телефоне в лайтбоксе
     let touchStartX = 0;
     lightbox.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].screenX;
@@ -955,32 +648,27 @@
       if (Math.abs(diff) > 45) stepLightbox(diff > 0 ? -1 : 1);
     }, { passive: true });
 
-    // Переключение вида: Лист / Полотно
-    document.querySelectorAll(".view-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeLayout = btn.dataset.layout;
-        document.querySelectorAll(".view-btn").forEach(b => b.classList.toggle("active", b === btn));
-        renderGallery();
-      });
-    });
-
-    // Переключение темы: Светлый стол / Тёмный стол
+    // Переключатель темы (по умолчанию тёмная, запоминается)
     const savedTheme = localStorage.getItem("sldkv-photo-theme");
-    if (savedTheme === "dark") {
-      document.documentElement.setAttribute("data-theme", "dark");
-      themeToggle.textContent = "Светлый стол";
+    if (savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
     }
 
     themeToggle.addEventListener("click", () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const next = isDark ? "light" : "dark";
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      const next = isLight ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("sldkv-photo-theme", next);
-      themeToggle.textContent = next === "dark" ? "Светлый стол" : "Тёмный стол";
+    });
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderCollage(false), 120);
     });
 
     renderFilters();
-    renderGallery();
+    renderCollage(true);
   </script>
 </body>
 </html>
