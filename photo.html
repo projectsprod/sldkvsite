@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Фото — SLDKV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,19 +10,21 @@
   <style>
     :root {
       --bg: #0b0b0b;
+      --placeholder: #141414;
       --ink: #f2f2f0;
-      --muted: rgba(242, 242, 240, 0.48);
+      --muted: rgba(242, 242, 240, 0.5);
       --line: rgba(242, 242, 240, 0.12);
-      --bar: rgba(11, 11, 11, 0.86);
+      --bar: rgba(11, 11, 11, 0.88);
       --shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     }
 
     [data-theme="light"] {
       --bg: #f6f6f4;
+      --placeholder: #e9e9e5;
       --ink: #121212;
-      --muted: rgba(18, 18, 18, 0.48);
+      --muted: rgba(18, 18, 18, 0.5);
       --line: rgba(18, 18, 18, 0.12);
-      --bar: rgba(246, 246, 244, 0.88);
+      --bar: rgba(246, 246, 244, 0.9);
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
     }
 
@@ -30,6 +32,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -56,6 +59,7 @@
       background: none;
       border: 0;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     /* НАВИГАЦИЯ */
@@ -67,10 +71,11 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top);
     }
 
     .nav-inner {
-      padding: 14px 24px;
+      padding: 14px max(24px, env(safe-area-inset-right)) 14px max(24px, env(safe-area-inset-left));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -82,7 +87,7 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       font-size: 13px;
     }
 
@@ -90,6 +95,7 @@
       color: var(--muted);
       transition: color 0.18s ease;
       white-space: nowrap;
+      padding: 6px 0;
     }
 
     .nav-link:hover,
@@ -107,7 +113,7 @@
     .filter-btn {
       font-size: 13px;
       color: var(--muted);
-      padding: 2px 0;
+      padding: 8px 0;
       position: relative;
       transition: color 0.18s ease;
       white-space: nowrap;
@@ -127,19 +133,19 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -4px;
+      bottom: 2px;
       height: 1px;
       background: var(--ink);
     }
 
     .theme-btn {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 16px;
       transition: color 0.18s ease, transform 0.25s ease;
     }
 
@@ -186,7 +192,11 @@
         transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.38s ease,
         box-shadow 0.42s ease;
-      will-change: transform, opacity;
+    }
+
+    .tile-inner.is-loading {
+      aspect-ratio: var(--r, 1);
+      background: var(--placeholder);
     }
 
     .tile img {
@@ -196,24 +206,27 @@
       user-select: none;
       -webkit-user-drag: none;
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
     }
 
     .tile img.loaded {
       opacity: 1;
     }
 
-    /* Крайние колонки растут чуть внутрь, чтобы не резаться краем экрана */
-    .collage.multi-col .collage-col:first-child .tile-inner {
-      transform-origin: left center;
-    }
-
-    .collage.multi-col .collage-col:last-child .tile-inner {
-      transform-origin: right center;
-    }
-
-    /* Ховер-эффект только для устройств с курсором */
+    /* Ховер только на десктопе с курсором */
     @media (hover: hover) and (pointer: fine) {
+      .tile-inner {
+        will-change: transform, opacity;
+      }
+
+      .collage.multi-col .collage-col:first-child .tile-inner {
+        transform-origin: left center;
+      }
+
+      .collage.multi-col .collage-col:last-child .tile-inner {
+        transform-origin: right center;
+      }
+
       .collage:has(.tile:hover) .tile-inner {
         transform: scale(0.935);
         opacity: 0.58;
@@ -237,7 +250,7 @@
 
     /* НИЗ */
     .footer {
-      padding: 24px;
+      padding: 22px max(24px, env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
       border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
@@ -251,21 +264,32 @@
       color: var(--ink);
     }
 
-    /* ПРОСМОТР НА ВЕСЬ ЭКРАН */
+    /* УВЕЛИЧЕНИЕ ПО НАЖАТИЮ (ЛАЙТБОКС) */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
       background: rgba(8, 8, 8, 0.96);
       color: #f2f2f0;
-      display: none;
+      display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 18px 24px 24px;
+      padding:
+        calc(14px + env(safe-area-inset-top))
+        max(18px, env(safe-area-inset-right))
+        calc(18px + env(safe-area-inset-bottom))
+        max(18px, env(safe-area-inset-left));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      overscroll-behavior: contain;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
     }
 
     .lightbox.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .lb-top {
@@ -273,18 +297,20 @@
       align-items: center;
       justify-content: space-between;
       font-size: 13px;
-      color: rgba(242, 242, 240, 0.6);
+      color: rgba(242, 242, 240, 0.62);
+      z-index: 2;
     }
 
     .lb-close {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
+      margin-right: -8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 26px;
       line-height: 1;
-      color: rgba(242, 242, 240, 0.78);
+      color: rgba(242, 242, 240, 0.85);
       transition: color 0.18s ease;
     }
 
@@ -308,8 +334,8 @@
       align-items: center;
       justify-content: center;
       font-size: 22px;
-      color: rgba(242, 242, 240, 0.65);
-      transition: color 0.18s ease, transform 0.18s ease;
+      color: rgba(242, 242, 240, 0.68);
+      transition: color 0.18s ease;
     }
 
     .lb-arrow:hover {
@@ -327,38 +353,79 @@
 
     .lb-media img {
       max-width: 100%;
-      max-height: calc(100vh - 110px);
+      max-height: calc(100vh - 116px);
+      max-height: calc(100dvh - 116px);
       width: auto;
       height: auto;
       object-fit: contain;
       display: block;
+      transform: scale(0.92);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    @media (max-width: 900px) {
+    .lightbox.open .lb-media img {
+      transform: scale(1);
+    }
+
+    /* ПЛАНШЕТЫ */
+    @media (max-width: 1099px) {
       .nav-inner {
-        padding: 12px 16px;
-        gap: 12px;
+        padding: 12px max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left));
+        gap: 10px 16px;
       }
       .filters {
         order: 3;
         width: 100%;
-        gap: 14px;
+        gap: 18px;
         overflow-x: auto;
         flex-wrap: nowrap;
-        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
       .filters::-webkit-scrollbar {
         display: none;
       }
+    }
+
+    /* ТЕЛЕФОНЫ */
+    @media (max-width: 639px) {
+      .nav-inner {
+        padding: 10px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+        gap: 6px 12px;
+      }
+      .nav-left,
+      .nav-right {
+        font-size: 13px;
+        gap: 12px;
+      }
+      .filters {
+        gap: 16px;
+      }
+      .filter-btn {
+        font-size: 13px;
+        padding: 9px 0;
+      }
       .footer {
-        padding: 20px 16px;
+        padding: 18px max(14px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+        font-size: 12px;
+      }
+      .lightbox {
+        padding:
+          calc(10px + env(safe-area-inset-top))
+          max(10px, env(safe-area-inset-right))
+          calc(14px + env(safe-area-inset-bottom))
+          max(10px, env(safe-area-inset-left));
       }
       .lb-stage {
         grid-template-columns: 1fr;
+        gap: 0;
       }
       .lb-arrow {
         display: none;
+      }
+      .lb-media img {
+        max-height: calc(100vh - 96px);
+        max-height: calc(100dvh - 96px);
       }
     }
   </style>
@@ -417,7 +484,6 @@
       { id: "reportage", label: "Репортаж" }
     ];
 
-    // w = ширина/высота для ровного распределения колонок без обрезки самих фото
     const PHOTOS = [
       // Избранное (18)
       { file: "DSC09580.jpg", cat: "editorial", r: 1.78, featured: true },
@@ -480,12 +546,12 @@
     const lbPrev = document.getElementById("lbPrev");
     const lbNext = document.getElementById("lbNext");
 
+    // 4 колонки — десктоп, 3 — планшет, 2 — телефон (всегда коллаж)
     function getColCount() {
       const w = window.innerWidth;
-      if (w >= 1200) return 4;
-      if (w >= 760) return 3;
-      if (w >= 460) return 2;
-      return 1;
+      if (w >= 1100) return 4;
+      if (w >= 640) return 3;
+      return 2;
     }
 
     function getFiltered(cat) {
@@ -513,6 +579,10 @@
           if (activeCat === cat.id) return;
           activeCat = cat.id;
           renderFilters();
+          const activeBtn = filtersEl.querySelector(".filter-btn.active");
+          if (activeBtn) {
+            activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
           renderCollage(true);
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
@@ -540,7 +610,6 @@
       }
 
       currentList.forEach((item, index) => {
-        // Кладём следующий кадр в самую короткую колонку
         let target = 0;
         for (let i = 1; i < colCount; i++) {
           if (heights[i] < heights[target]) target = i;
@@ -553,22 +622,25 @@
         tile.setAttribute("aria-label", `Фото ${index + 1}`);
 
         const inner = document.createElement("span");
-        inner.className = "tile-inner";
+        inner.className = "tile-inner is-loading";
+        inner.style.setProperty("--r", item.r || 1);
 
         const img = document.createElement("img");
         img.alt = "";
         img.decoding = "async";
-        img.loading = index < 6 ? "eager" : "lazy";
+        img.loading = index < 8 ? "eager" : "lazy";
 
         const candidates = item._resolvedSrc ? [item._resolvedSrc] : getCandidates(item.file);
         let attempt = 0;
 
-        img.addEventListener("load", () => {
+        const markLoaded = () => {
           item._resolvedSrc = img.currentSrc || img.src;
           item._missing = false;
+          inner.classList.remove("is-loading");
           img.classList.add("loaded");
-        });
+        };
 
+        img.addEventListener("load", markLoaded);
         img.addEventListener("error", () => {
           attempt++;
           if (attempt < candidates.length) {
@@ -580,6 +652,9 @@
         });
 
         img.src = candidates[0];
+        if (img.complete && img.naturalWidth > 0) {
+          markLoaded();
+        }
 
         inner.appendChild(img);
         tile.appendChild(inner);
@@ -639,16 +714,35 @@
       if (e.key === "ArrowRight") stepLightbox(1);
     });
 
+    // Свайпы на телефоне и планшете: влево/вправо — листать, вниз — закрыть
     let touchStartX = 0;
+    let touchStartY = 0;
+    let multiTouch = false;
+
     lightbox.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    lightbox.addEventListener("touchend", (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 45) stepLightbox(diff > 0 ? -1 : 1);
+      multiTouch = e.touches.length > 1;
+      if (multiTouch) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
     }, { passive: true });
 
-    // Переключатель темы (по умолчанию тёмная, запоминается)
+    lightbox.addEventListener("touchmove", (e) => {
+      if (e.touches.length > 1) multiTouch = true;
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", (e) => {
+      if (multiTouch || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        stepLightbox(dx > 0 ? -1 : 1);
+      } else if (dy > 75 && dy > Math.abs(dx) * 1.3) {
+        closeLightbox();
+      }
+    }, { passive: true });
+
+    // Переключатель темы
     const savedTheme = localStorage.getItem("sldkv-photo-theme");
     if (savedTheme === "light") {
       document.documentElement.setAttribute("data-theme", "light");
@@ -661,6 +755,7 @@
       localStorage.setItem("sldkv-photo-theme", next);
     });
 
+    // Пересчёт только при смене количества колонок (поворот экрана / ресайз окна)
     let resizeTimer;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
