@@ -1,674 +1,294 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Фото — SLDKV</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SLDKV.CO — Портфолио AI-видеопродакшна</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0b0b;
-      --ink: #f2f2f0;
-      --muted: rgba(242, 242, 240, 0.48);
-      --line: rgba(242, 242, 240, 0.12);
-      --bar: rgba(11, 11, 11, 0.86);
-      --shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      --bg-void: #000000;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-hover: rgba(255, 255, 255, 0.34);
     }
-
-    [data-theme="light"] {
-      --bg: #f6f6f4;
-      --ink: #121212;
-      --muted: rgba(18, 18, 18, 0.48);
-      --line: rgba(18, 18, 18, 0.12);
-      --bar: rgba(246, 246, 244, 0.88);
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    ::selection { background: #ffffff; color: #000000; }
+    html, body {
+      background-color: var(--bg-void);
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      width: 100%;
       -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-      transition: background 0.25s ease, color 0.25s ease;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .hero-display {
+      font-size: clamp(2.1rem, 8.5vw, 6.2rem);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      font-weight: 900;
+      text-transform: uppercase;
+      word-break: break-word;
     }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: 0;
-      cursor: pointer;
+    .studio-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(18, 18, 22, 0.82) 0%, rgba(7, 7, 9, 0.96) 100%);
+      backdrop-filter: blur(16px);
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
-
-    /* НАВИГАЦИЯ */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--bar);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .nav-left,
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 13px;
-    }
-
-    .nav-link {
-      color: var(--muted);
-      transition: color 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .nav-link:hover,
-    .nav-link.accent {
-      color: var(--ink);
-    }
-
-    .filters {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      font-size: 13px;
-      color: var(--muted);
-      padding: 2px 0;
-      position: relative;
-      transition: color 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .filter-btn:hover {
-      color: var(--ink);
-    }
-
-    .filter-btn.active {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .filter-btn.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -4px;
-      height: 1px;
-      background: var(--ink);
-    }
-
-    .theme-btn {
-      width: 28px;
-      height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 15px;
-      transition: color 0.18s ease, transform 0.25s ease;
-    }
-
-    .theme-btn:hover {
-      color: var(--ink);
-      transform: rotate(180deg);
-    }
-
-    /* БЕСШОВНЫЙ КОЛЛАЖ */
-    .collage {
-      display: flex;
-      align-items: flex-start;
-      width: 100%;
-      gap: 0;
-    }
-
-    .collage-col {
-      flex: 1 1 0;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .tile {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 0;
-      margin: 0;
-      border: 0;
-      z-index: 1;
-      outline: none;
-    }
-
-    .tile-inner {
-      display: block;
-      width: 100%;
-      background: var(--bg);
-      transform: scale(1);
-      opacity: 1;
-      transform-origin: center center;
-      transition:
-        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.38s ease,
-        box-shadow 0.42s ease;
-      will-change: transform, opacity;
-    }
-
-    .tile img {
-      display: block;
-      width: 100%;
-      height: auto;
-      user-select: none;
-      -webkit-user-drag: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .tile img.loaded {
-      opacity: 1;
-    }
-
-    /* Крайние колонки растут чуть внутрь, чтобы не резаться краем экрана */
-    .collage.multi-col .collage-col:first-child .tile-inner {
-      transform-origin: left center;
-    }
-
-    .collage.multi-col .collage-col:last-child .tile-inner {
-      transform-origin: right center;
-    }
-
-    /* Ховер-эффект только для устройств с курсором */
-    @media (hover: hover) and (pointer: fine) {
-      .collage:has(.tile:hover) .tile-inner {
-        transform: scale(0.935);
-        opacity: 0.58;
-      }
-
-      .collage:has(.tile:hover) .tile:hover {
-        z-index: 25;
-      }
-
-      .collage:has(.tile:hover) .tile:hover .tile-inner {
-        transform: scale(1.075);
-        opacity: 1;
-        box-shadow: var(--shadow);
-      }
-    }
-
-    .tile:focus-visible .tile-inner {
-      outline: 2px solid var(--ink);
-      outline-offset: -2px;
-    }
-
-    /* НИЗ */
-    .footer {
-      padding: 24px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .footer a:hover {
-      color: var(--ink);
-    }
-
-    /* ПРОСМОТР НА ВЕСЬ ЭКРАН */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(8, 8, 8, 0.96);
-      color: #f2f2f0;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px 24px 24px;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lb-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      color: rgba(242, 242, 240, 0.6);
-    }
-
-    .lb-close {
-      width: 40px;
-      height: 40px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      line-height: 1;
-      color: rgba(242, 242, 240, 0.78);
-      transition: color 0.18s ease;
-    }
-
-    .lb-close:hover {
-      color: #ffffff;
-    }
-
-    .lb-stage {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 56px minmax(0, 1fr) 56px;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .lb-arrow {
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      color: rgba(242, 242, 240, 0.65);
-      transition: color 0.18s ease, transform 0.18s ease;
-    }
-
-    .lb-arrow:hover {
-      color: #ffffff;
-    }
-
-    .lb-media {
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lb-media img {
-      max-width: 100%;
-      max-height: calc(100vh - 110px);
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    @media (max-width: 900px) {
-      .nav-inner {
-        padding: 12px 16px;
-        gap: 12px;
-      }
-      .filters {
-        order: 3;
-        width: 100%;
-        gap: 14px;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-      }
-      .filters::-webkit-scrollbar {
-        display: none;
-      }
-      .footer {
-        padding: 20px 16px;
-      }
-      .lb-stage {
-        grid-template-columns: 1fr;
-      }
-      .lb-arrow {
-        display: none;
-      }
+    .studio-card:hover {
+      border-color: var(--border-hover);
     }
   </style>
 </head>
-<body>
+<body class="bg-black text-white min-h-screen flex flex-col justify-between">
 
-  <header class="nav">
-    <div class="nav-inner">
-      <div class="nav-left">
-        <a class="nav-link" href="index.html">← Главная</a>
-      </div>
+  <!-- HEADER (Mobile & Desktop Adaptive) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="index.html" class="text-sm sm:text-base font-extrabold tracking-tight hover:opacity-80 transition shrink-0">
+        SLDKV.CO
+      </a>
 
-      <nav class="filters" id="filters" aria-label="Жанры"></nav>
+      <nav class="flex items-center gap-4 sm:gap-8 text-xs sm:text-sm font-medium text-zinc-300">
+        <a href="about.html" class="hover:text-white transition py-1" id="nav-about">О нас</a>
+        <a href="portfolio.html" class="text-white font-semibold transition py-1" id="nav-portfolio">Портфолио</a>
+      </nav>
 
-      <div class="nav-right">
-        <button class="theme-btn" id="themeToggle" type="button" title="Сменить фон" aria-label="Сменить фон">◐</button>
-        <a class="nav-link accent" href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer">@sldkvprod</a>
-      </div>
+      <button id="btn-lang-toggle" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 hover:border-white text-xs font-semibold tracking-wide transition shrink-0">
+        EN / $
+      </button>
     </div>
   </header>
 
-  <main>
-    <div class="collage" id="collage"></div>
+  <main class="flex-grow">
+    <!-- HERO -->
+    <section class="pt-24 sm:pt-28 pb-8 sm:pb-10 px-4 sm:px-8 max-w-[1320px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-b border-white/10 pb-8 sm:pb-10">
+        <div>
+          <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-2 sm:mb-3" id="port-kicker">
+            SLDKV.CO • AI VIDEO PRODUCTION
+          </div>
+          <h1 class="hero-display" id="port-title">
+            ПОРТФОЛИО
+          </h1>
+        </div>
+        <p class="max-w-md text-sm sm:text-base text-zinc-400 leading-relaxed" id="port-subtitle">
+          Примеры наших работ: сюжетные AI-ролики, сериальные форматы, промо для мероприятий и вертикальные визуалы SLDKV VISION.
+        </p>
+      </div>
+
+      <!-- CATEGORY FILTER PILLS (Touch-friendly mobile wrap) -->
+      <div class="flex flex-wrap items-center gap-2 mt-6 sm:mt-8" id="filter-bar">
+        <button type="button" data-cat="all" class="cat-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black transition">
+          Все работы (6)
+        </button>
+        <button type="button" data-cat="main" class="cat-btn px-4 py-2.5 rounded-full text-xs font-semibold border border-white/15 text-zinc-300 hover:border-white transition">
+          Горизонтальные AI-ролики (16:9)
+        </button>
+        <button type="button" data-cat="vision" class="cat-btn px-4 py-2.5 rounded-full text-xs font-semibold border border-white/15 text-zinc-300 hover:border-white transition">
+          SLDKV VISION (Shorts 9:16)
+        </button>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO VIDEO GRID -->
+    <section class="py-4 sm:py-6 px-4 sm:px-8 max-w-[1320px] mx-auto">
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="py-12 sm:py-16 px-4 sm:px-8 max-w-[1320px] mx-auto mt-8 border-t border-white/10">
+      <div class="studio-card p-6 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight" id="cta-bottom-title">
+            Хотите обсудить похожий AI-ролик?
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-400 mt-2" id="cta-bottom-sub">
+            Посмотрите тарифы и калькулятор на главной странице или напишите напрямую в Telegram.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row w-full md:w-auto gap-3 shrink-0">
+          <a href="index.html#pricing" id="cta-calc-btn" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition">
+            Смотреть тарифы →
+          </a>
+          <a href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-6 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-white font-semibold text-sm transition">
+            Telegram @sldkvprod
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <span>SLDKV</span>
-    <a href="https://t.me/sldkvprod" target="_blank" rel="noopener noreferrer">Telegram: @sldkvprod</a>
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-8 sm:py-10 px-4 sm:px-8 max-w-[1320px] mx-auto w-full text-xs text-zinc-500 flex flex-col sm:flex-row justify-between gap-3">
+    <div class="font-bold text-white">SLDKV.CO — Mikhail Sladkov</div>
+    <div>AI Video Production Studio</div>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
-    <div class="lb-top">
-      <span id="lbCounter"></span>
-      <button class="lb-close" id="lbClose" type="button" aria-label="Закрыть">×</button>
-    </div>
-    <div class="lb-stage">
-      <button class="lb-arrow" id="lbPrev" type="button" aria-label="Предыдущее фото">←</button>
-      <div class="lb-media" id="lbMedia">
-        <img id="lbImg" src="" alt="" />
-      </div>
-      <button class="lb-arrow" id="lbNext" type="button" aria-label="Следующее фото">→</button>
-    </div>
-    <div></div>
-  </div>
-
   <script>
-    const PHOTO_DIR = "photos/";
-
-    const CATEGORIES = [
-      { id: "featured", label: "Избранное" },
-      { id: "all", label: "Все" },
-      { id: "weddings", label: "Свадьбы" },
-      { id: "editorial", label: "Портреты" },
-      { id: "nightlife", label: "Тусовки" },
-      { id: "events", label: "События" },
-      { id: "reportage", label: "Репортаж" }
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 'work-1',
+        category: 'main',
+        tagRu: 'Горизонтальный ролик • 16:9',
+        tagEn: 'Horizontal AI Film • 16:9',
+        titleRu: 'ПЕРВОЕ ЯВЛЕНИЕ SLDKVCO',
+        titleEn: 'FIRST APPARITION OF SLDKVCO',
+        descRu: 'Авторский концептуальный AI-ролик студии SLDKV.CO: режиссура, генерация сцен, монтаж и саунд-дизайн.',
+        descEn: 'Conceptual AI video showcasing the visual direction, editing, and sound design of SLDKV.CO.',
+        youtubeUrl: 'https://youtu.be/e2KVLUryZXU',
+        videoId: 'e2KVLUryZXU'
+      },
+      {
+        id: 'work-2',
+        category: 'main',
+        tagRu: 'История и Ивент • 16:9',
+        tagEn: 'Heritage & Event • 16:9',
+        titleRu: 'Исторический ролик про ЮС БАЙКАЛ',
+        titleEn: 'YOUTH BAIKAL — Historical AI Video',
+        descRu: 'Историческая AI-стилизация и атмосферный видеоролик, созданный специально для мероприятия Youth Baikal.',
+        descEn: 'Historical AI visual reconstruction and promotional video created for the Youth Baikal conference.',
+        youtubeUrl: 'https://youtu.be/pra3ClIpZds',
+        videoId: 'pra3ClIpZds'
+      },
+      {
+        id: 'work-3',
+        category: 'main',
+        tagRu: 'AI-Рилс-Сериал',
+        tagEn: 'Episodic AI Series',
+        titleRu: 'Сериал про KAI и PINKY — AI-рилс-сериал',
+        titleEn: 'KAI & PINKY — AI Reel Series',
+        descRu: 'Сюжетный AI-сериал с постоянными персонажами, выдержанным визуальным стилем и динамичной подачей.',
+        descEn: 'Narrative AI video series with recurring characters, cohesive visual styling, and dynamic editing.',
+        youtubeUrl: 'https://youtu.be/QS-bj-nfksw?si=2yCDwbf-owHARYoH',
+        videoId: 'QS-bj-nfksw'
+      },
+      {
+        id: 'work-4',
+        category: 'vision',
+        tagRu: 'SLDKV VISION • Shorts 9:16',
+        tagEn: 'SLDKV VISION • Shorts 9:16',
+        titleRu: 'SLDKV VISION 1',
+        titleEn: 'SLDKV VISION 1',
+        descRu: 'Вертикальный AI-ролик и визуальный концепт направления SLDKV VISION для соцсетей.',
+        descEn: 'Vertical AI video and visual concept from the SLDKV VISION series for social media.',
+        youtubeUrl: 'https://youtube.com/shorts/_DtVfLdzZss',
+        videoId: '_DtVfLdzZss'
+      },
+      {
+        id: 'work-5',
+        category: 'vision',
+        tagRu: 'SLDKV VISION • Shorts 9:16',
+        tagEn: 'SLDKV VISION • Shorts 9:16',
+        titleRu: 'SLDKV VISION 2',
+        titleEn: 'SLDKV VISION 2',
+        descRu: 'Динамичный вертикальный AI-рилс с акцентом на атмосферу, свет и ритмичный монтаж.',
+        descEn: 'Dynamic vertical AI reel focused on atmosphere, lighting, and rhythmic pacing.',
+        youtubeUrl: 'https://youtube.com/shorts/xkAvfmRXriE',
+        videoId: 'xkAvfmRXriE'
+      },
+      {
+        id: 'work-6',
+        category: 'vision',
+        tagRu: 'SLDKV VISION • Shorts 9:16',
+        tagEn: 'SLDKV VISION • Shorts 9:16',
+        titleRu: 'SLDKV VISION 3',
+        titleEn: 'SLDKV VISION 3',
+        descRu: 'Концептуальный вертикальный AI-ролик из серии SLDKV VISION для брендов и креативных релизов.',
+        descEn: 'Conceptual vertical AI video from the SLDKV VISION collection for brands and releases.',
+        youtubeUrl: 'https://youtube.com/shorts/hlZjtPHQKuI',
+        videoId: 'hlZjtPHQKuI'
+      }
     ];
 
-    // w = ширина/высота для ровного распределения колонок без обрезки самих фото
-    const PHOTOS = [
-      // Избранное (18)
-      { file: "DSC09580.jpg", cat: "editorial", r: 1.78, featured: true },
-      { file: "16.jpg",       cat: "weddings",  r: 0.56, featured: true },
-      { file: "DSC04803.jpg", cat: "events",    r: 1.25, featured: true },
-      { file: "IMG_2460.jpg", cat: "editorial", r: 0.80, featured: true },
-      { file: "DSC04062.jpg", cat: "nightlife", r: 1.78, featured: true },
-      { file: "DSC09092.jpg", cat: "weddings",  r: 1.25, featured: true },
-      { file: "DSC01828.jpg", cat: "editorial", r: 0.67, featured: true },
-      { file: "DSC01493.jpg", cat: "reportage", r: 1.78, featured: true },
-      { file: "DSC09515.jpg", cat: "editorial", r: 0.80, featured: true },
-      { file: "DSC04977.jpg", cat: "events",    r: 1.78, featured: true },
-      { file: "DSC00293.jpg", cat: "weddings",  r: 1.78, featured: true },
-      { file: "IMG_5772.jpg", cat: "editorial", r: 0.80, featured: true },
-      { file: "DSC08980.jpg", cat: "reportage", r: 1.50, featured: true },
-      { file: "DSC04839.jpg", cat: "events",    r: 0.80, featured: true },
-      { file: "DSC03883.jpg", cat: "nightlife", r: 1.50, featured: true },
-      { file: "DSC09110.jpg", cat: "weddings",  r: 0.56, featured: true },
-      { file: "DSC00411.jpg", cat: "events",    r: 0.56, featured: true },
-      { file: "DSC09687.jpg", cat: "weddings",  r: 1.78, featured: true },
+    let currentLang = 'ru';
+    let currentCat = 'all';
 
-      // Остальные (22)
-      { file: "38.jpg",       cat: "weddings",  r: 0.56, featured: false },
-      { file: "DSC09156.jpg", cat: "weddings",  r: 1.78, featured: false },
-      { file: "_DSC5339.jpg", cat: "editorial", r: 0.67, featured: false },
-      { file: "DSC01463.jpg", cat: "reportage", r: 1.78, featured: false },
-      { file: "DSC04321.jpg", cat: "nightlife", r: 1.78, featured: false },
-      { file: "DSC07733.jpg", cat: "weddings",  r: 0.67, featured: false },
-      { file: "IMG_2376.jpg", cat: "editorial", r: 0.80, featured: false },
-      { file: "DSC08933.jpg", cat: "reportage", r: 1.50, featured: false },
-      { file: "DSC00339.jpg", cat: "weddings",  r: 1.78, featured: false },
-      { file: "DSC03645.jpg", cat: "nightlife", r: 1.78, featured: false },
-      { file: "_DSC6020.jpg", cat: "events",    r: 0.67, featured: false },
-      { file: "DSC09148.jpg", cat: "weddings",  r: 1.78, featured: false },
-      { file: "IMG_5864.jpg", cat: "editorial", r: 0.56, featured: false },
-      { file: "DSC09158.jpg", cat: "weddings",  r: 1.78, featured: false },
-      { file: "DSC04050.jpg", cat: "nightlife", r: 1.78, featured: false },
-      { file: "DSC01574.jpg", cat: "editorial", r: 0.56, featured: false },
-      { file: "DSC09262.jpg", cat: "weddings",  r: 0.80, featured: false },
-      { file: "IMG_5695.jpg", cat: "editorial", r: 1.25, featured: false },
-      { file: "DSC09297.jpg", cat: "weddings",  r: 1.33, featured: false },
-      { file: "DSC04414.jpg", cat: "nightlife", r: 1.50, featured: false },
-      { file: "DSC09647.jpg", cat: "weddings",  r: 1.78, featured: false },
-      { file: "DSC09800.jpg", cat: "weddings",  r: 1.78, featured: false }
-    ];
+    function renderPortfolio() {
+      document.documentElement.lang = currentLang;
+      document.getElementById('nav-about').textContent = currentLang === 'ru' ? 'О нас' : 'About Us';
+      document.getElementById('nav-portfolio').textContent = currentLang === 'ru' ? 'Портфолио' : 'Portfolio';
+      document.getElementById('btn-lang-toggle').textContent = currentLang === 'ru' ? 'EN / $' : 'RU / ₽';
+      document.getElementById('port-title').textContent = currentLang === 'ru' ? 'ПОРТФОЛИО' : 'PORTFOLIO';
+      document.getElementById('port-subtitle').textContent = currentLang === 'ru'
+        ? 'Примеры наших работ: сюжетные AI-ролики, сериальные форматы, промо для мероприятий и вертикальные визуалы SLDKV VISION.'
+        : 'Selected works: narrative AI videos, episodic reel series, event promos, and vertical SLDKV VISION shorts.';
+      document.getElementById('cta-bottom-title').textContent = currentLang === 'ru'
+        ? 'Хотите обсудить похожий AI-ролик?'
+        : 'Want to commission a similar AI video?';
+      document.getElementById('cta-bottom-sub').textContent = currentLang === 'ru'
+        ? 'Посмотрите тарифы и калькулятор на главной странице или напишите напрямую в Telegram.'
+        : 'Check our flat-fee packages on the main page or message us directly on Telegram.';
+      document.getElementById('cta-calc-btn').textContent = currentLang === 'ru'
+        ? 'Смотреть тарифы →'
+        : 'View Pricing →';
 
-    let activeCat = "featured";
-    let currentList = [];
-    let currentCols = 0;
-    let lbIndex = 0;
+      const catLabels = {
+        all: currentLang === 'ru' ? 'Все работы (6)' : 'All Works (6)',
+        main: currentLang === 'ru' ? 'Горизонтальные AI-ролики (16:9)' : 'Horizontal AI Videos (16:9)',
+        vision: currentLang === 'ru' ? 'SLDKV VISION (Shorts 9:16)' : 'SLDKV VISION (Shorts 9:16)'
+      };
 
-    const filtersEl = document.getElementById("filters");
-    const collageEl = document.getElementById("collage");
-    const themeToggle = document.getElementById("themeToggle");
-
-    const lightbox = document.getElementById("lightbox");
-    const lbImg = document.getElementById("lbImg");
-    const lbCounter = document.getElementById("lbCounter");
-    const lbClose = document.getElementById("lbClose");
-    const lbPrev = document.getElementById("lbPrev");
-    const lbNext = document.getElementById("lbNext");
-
-    function getColCount() {
-      const w = window.innerWidth;
-      if (w >= 1200) return 4;
-      if (w >= 760) return 3;
-      if (w >= 460) return 2;
-      return 1;
-    }
-
-    function getFiltered(cat) {
-      if (cat === "all") return PHOTOS;
-      if (cat === "featured") return PHOTOS.filter(p => p.featured);
-      return PHOTOS.filter(p => p.cat === cat);
-    }
-
-    function getCandidates(filename) {
-      const dot = filename.lastIndexOf(".");
-      const stem = dot > -1 ? filename.slice(0, dot) : filename;
-      const origExt = dot > -1 ? filename.slice(dot + 1) : "jpg";
-      const exts = [origExt, "jpg", "jpeg", "JPG", "JPEG"];
-      return [...new Set(exts)].map(ext => `${PHOTO_DIR}${stem}.${ext}`);
-    }
-
-    function renderFilters() {
-      filtersEl.innerHTML = "";
-      CATEGORIES.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "filter-btn" + (cat.id === activeCat ? " active" : "");
-        btn.textContent = cat.label;
-        btn.addEventListener("click", () => {
-          if (activeCat === cat.id) return;
-          activeCat = cat.id;
-          renderFilters();
-          renderCollage(true);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-        filtersEl.appendChild(btn);
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const c = btn.getAttribute('data-cat');
+        btn.textContent = catLabels[c];
+        btn.className = c === currentCat
+          ? 'cat-btn px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-black transition'
+          : 'cat-btn px-4 py-2.5 rounded-full text-xs font-semibold border border-white/15 text-zinc-300 hover:border-white transition';
       });
+
+      const filtered = PORTFOLIO_ITEMS.filter(item => currentCat === 'all' || item.category === currentCat);
+      const grid = document.getElementById('portfolio-grid');
+
+      grid.innerHTML = filtered.map(item => {
+        const tag = currentLang === 'ru' ? item.tagRu : item.tagEn;
+        const title = currentLang === 'ru' ? item.titleRu : item.titleEn;
+        const desc = currentLang === 'ru' ? item.descRu : item.descEn;
+
+        return `
+          <article class="studio-card p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="relative w-full aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-zinc-950 border border-white/10">
+                <iframe class="w-full h-full" loading="lazy" src="https://www.youtube.com/embed/${item.videoId}" title="${title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-4 sm:mt-5">
+                <span class="text-[11px] sm:text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-zinc-200">${tag}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold mt-3 tracking-tight">${title}</h3>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${desc}</p>
+            </div>
+            <div class="mt-5 sm:mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+              <a href="${item.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:underline py-1">
+                ${currentLang === 'ru' ? 'Открыть на YouTube ↗' : 'Watch on YouTube ↗'}
+              </a>
+              <a href="index.html#brief" class="text-zinc-400 hover:text-white py-1">
+                ${currentLang === 'ru' ? 'Рассчитать ролик →' : 'Estimate Similar →'}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    function renderCollage(force = false) {
-      const colCount = getColCount();
-      if (!force && colCount === currentCols) return;
-      currentCols = colCount;
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPortfolio();
 
-      currentList = getFiltered(activeCat);
-      collageEl.innerHTML = "";
-      collageEl.classList.toggle("multi-col", colCount > 1);
-
-      const cols = [];
-      const heights = new Array(colCount).fill(0);
-
-      for (let i = 0; i < colCount; i++) {
-        const col = document.createElement("div");
-        col.className = "collage-col";
-        collageEl.appendChild(col);
-        cols.push(col);
-      }
-
-      currentList.forEach((item, index) => {
-        // Кладём следующий кадр в самую короткую колонку
-        let target = 0;
-        for (let i = 1; i < colCount; i++) {
-          if (heights[i] < heights[target]) target = i;
-        }
-        heights[target] += 1 / (item.r || 1);
-
-        const tile = document.createElement("button");
-        tile.type = "button";
-        tile.className = "tile";
-        tile.setAttribute("aria-label", `Фото ${index + 1}`);
-
-        const inner = document.createElement("span");
-        inner.className = "tile-inner";
-
-        const img = document.createElement("img");
-        img.alt = "";
-        img.decoding = "async";
-        img.loading = index < 6 ? "eager" : "lazy";
-
-        const candidates = item._resolvedSrc ? [item._resolvedSrc] : getCandidates(item.file);
-        let attempt = 0;
-
-        img.addEventListener("load", () => {
-          item._resolvedSrc = img.currentSrc || img.src;
-          item._missing = false;
-          img.classList.add("loaded");
-        });
-
-        img.addEventListener("error", () => {
-          attempt++;
-          if (attempt < candidates.length) {
-            img.src = candidates[attempt];
-          } else {
-            item._missing = true;
-            tile.remove();
-          }
-        });
-
-        img.src = candidates[0];
-
-        inner.appendChild(img);
-        tile.appendChild(inner);
-        tile.addEventListener("click", () => openLightbox(item));
-
-        cols[target].appendChild(tile);
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        currentLang = currentLang === 'ru' ? 'en' : 'ru';
+        renderPortfolio();
       });
-    }
 
-    function getAvailableList() {
-      return currentList.filter(p => !p._missing);
-    }
-
-    function updateLightbox() {
-      const list = getAvailableList();
-      if (!list.length) return closeLightbox();
-      lbIndex = (lbIndex + list.length) % list.length;
-      const item = list[lbIndex];
-      lbImg.src = item._resolvedSrc || `${PHOTO_DIR}${item.file}`;
-      lbCounter.textContent = `${lbIndex + 1} / ${list.length}`;
-    }
-
-    function openLightbox(item) {
-      const list = getAvailableList();
-      const idx = list.indexOf(item);
-      if (idx === -1) return;
-      lbIndex = idx;
-      updateLightbox();
-      lightbox.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-
-    function stepLightbox(dir) {
-      lbIndex += dir;
-      updateLightbox();
-    }
-
-    lbClose.addEventListener("click", closeLightbox);
-    lbPrev.addEventListener("click", () => stepLightbox(-1));
-    lbNext.addEventListener("click", () => stepLightbox(1));
-
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox || e.target.id === "lbMedia") {
-        closeLightbox();
-      }
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.getAttribute('data-cat');
+          renderPortfolio();
+        });
+      });
     });
-
-    document.addEventListener("keydown", (e) => {
-      if (!lightbox.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "ArrowRight") stepLightbox(1);
-    });
-
-    let touchStartX = 0;
-    lightbox.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    lightbox.addEventListener("touchend", (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 45) stepLightbox(diff > 0 ? -1 : 1);
-    }, { passive: true });
-
-    // Переключатель темы (по умолчанию тёмная, запоминается)
-    const savedTheme = localStorage.getItem("sldkv-photo-theme");
-    if (savedTheme === "light") {
-      document.documentElement.setAttribute("data-theme", "light");
-    }
-
-    themeToggle.addEventListener("click", () => {
-      const isLight = document.documentElement.getAttribute("data-theme") === "light";
-      const next = isLight ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("sldkv-photo-theme", next);
-    });
-
-    let resizeTimer;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => renderCollage(false), 120);
-    });
-
-    renderFilters();
-    renderCollage(true);
   </script>
 </body>
 </html>
